@@ -82,7 +82,7 @@ button:focus-visible{outline:calc(var(--u)*3) solid var(--alien);outline-offset:
 .menu button{font-size:calc(var(--u)*25);padding:calc(var(--u)*5) 0}
 .menu .primary{font-size:calc(var(--u)*25);padding:calc(var(--u)*5) 0}
 .menu .plain{background:var(--paper);color:var(--ink)}
-.hint{position:absolute;left:50%;top:71%;transform:translateX(-50%);width:90%;margin:0;text-align:center;font-size:calc(var(--u)*12.5);line-height:1.45;background:rgba(248,246,239,.88);padding:calc(var(--u)*4) calc(var(--u)*8);border-radius:calc(var(--u)*8)}
+.hint{position:absolute;left:50%;top:69.5%;transform:translateX(-50%);width:90%;margin:0;text-align:center;font-size:calc(var(--u)*12.5);line-height:1.45;background:rgba(248,246,239,.88);padding:calc(var(--u)*4) calc(var(--u)*8);border-radius:calc(var(--u)*8)}
 #ovStart{background:transparent;overflow:hidden;z-index:1}
 #ovCredits,#ovPause,#ovOver,#ovHow,#ovEnd{z-index:3}
 #ovStart::before,#ovStart::after{content:"";position:absolute}
@@ -91,18 +91,28 @@ button:focus-visible{outline:calc(var(--u)*3) solid var(--alien);outline-offset:
 #stage:has(#ovStart:not([hidden])) #bgmName{top:auto!important;bottom:calc(var(--u)*10)}
 #stage:has(#ovStart:not([hidden])) #btnRescue,#stage:has(#ovStart:not([hidden])) #btnPunch{visibility:hidden}
 #ovStart .menu,#ovStart .hint,#ovStart .colors{z-index:1}
-.colors{position:absolute;left:50%;top:75%;transform:translateX(-50%);width:94%;margin:0;text-align:center;font-size:calc(var(--u)*17)}
+.colors{position:absolute;left:50%;top:73.5%;transform:translateX(-50%);width:94%;margin:0;text-align:center;font-size:calc(var(--u)*17)}
 .colors .sw{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*8) calc(var(--u)*8);margin-top:calc(var(--u)*6)}
 .colors button{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*6);padding:calc(var(--u)*6) calc(var(--u)*4);border-radius:calc(var(--u)*10);border:calc(var(--u)*2) solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-size:calc(var(--u)*15);line-height:1.1;box-shadow:none;cursor:pointer;white-space:nowrap}
 .colors .dot{flex:none;width:calc(var(--u)*22);height:calc(var(--u)*22);border-radius:50%;border:calc(var(--u)*2) solid var(--ink)}
 .colors button[aria-pressed="true"]{outline:calc(var(--u)*3.5) solid var(--ink);outline-offset:calc(var(--u)*1.5);background:#fff6c9;transform:scale(1.04)}
-.news{position:absolute;left:50%;top:42.5%;transform:translateX(-50%);z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:calc(var(--u)*2) calc(var(--u)*12);width:88%;padding:calc(var(--u)*3) calc(var(--u)*10);font-size:calc(var(--u)*15);line-height:1.5;color:var(--ink);background:rgba(255,253,246,.88);border:calc(var(--u)*2) solid var(--ink);border-radius:calc(var(--u)*10) calc(var(--u)*4) calc(var(--u)*10) calc(var(--u)*4)}
+.news{position:absolute;left:50%;top:36.5%;transform:translateX(-50%);z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:calc(var(--u)*2) calc(var(--u)*12);width:88%;padding:calc(var(--u)*3) calc(var(--u)*10);font-size:calc(var(--u)*15);line-height:1.5;color:var(--ink);background:rgba(255,253,246,.88);border:calc(var(--u)*2) solid var(--ink);border-radius:calc(var(--u)*10) calc(var(--u)*4) calc(var(--u)*10) calc(var(--u)*4)}
 .news b{font-weight:400;color:#fff;background:var(--green);padding:0 calc(var(--u)*8);border-radius:calc(var(--u)*4)}
-.menu{top:50.5%!important}
+.menu{top:49%!important}
 .credit{display:grid;grid-template-columns:1fr auto;gap:calc(var(--u)*8) calc(var(--u)*14);margin:calc(var(--u)*14) 0 calc(var(--u)*20);align-items:baseline}
 .credit span:nth-child(odd){border-bottom:calc(var(--u)*3) solid var(--g,var(--ink));justify-self:start}
 .credit span:nth-child(even){font-size:calc(var(--u)*24)}
 #ovRank{z-index:5}
+.diff{position:absolute;left:50%;top:43.8%;transform:translateX(-50%);width:92%;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*6);font-size:calc(var(--u)*15);z-index:1}
+.diff button{padding:calc(var(--u)*3) calc(var(--u)*9);border-radius:calc(var(--u)*8);border:calc(var(--u)*2) solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-size:calc(var(--u)*15);cursor:pointer;box-shadow:none}
+.diff button[aria-pressed="true"]{background:#fff6c9;outline:calc(var(--u)*3) solid var(--ink);outline-offset:calc(var(--u)*1)}
+.tk{margin:calc(var(--u)*6) 0 0;font-size:calc(var(--u)*14)}
+.row2 button[hidden]{display:none}
+#c{transition:filter .4s}#c.dim{filter:grayscale(1) brightness(.72);transition:filter 1.2s}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+#ovEnd h2{color:#e5383b;animation:hue 3s linear infinite}
+@keyframes dropin{from{transform:translateY(-34px) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+#ovEnd .card,#ovOver .card{animation:dropin .5s ease-out}
 .rank{display:grid;grid-template-columns:2.2em 1fr auto;gap:calc(var(--u)*3) calc(var(--u)*10);margin:calc(var(--u)*10) 0 calc(var(--u)*14);text-align:left;font-size:calc(var(--u)*19)}
 .rank .me{background:var(--orb)}
 .rank .none{grid-column:1/-1;text-align:center;opacity:.6}
@@ -133,7 +143,8 @@ button:focus-visible{outline:calc(var(--u)*3) solid var(--alien);outline-offset:
         <dt style="--g:var(--green)">うごかす</dt><dd>マウスを動かす（クリック不要）／矢印キー・WASD</dd>
         <dt style="--g:var(--green)">はね返す</dt><dd>にゃんこをねらうビームの前に立つと、緑の光で打ち返せる</dd>
         <dt style="--g:var(--orb)">ゴムでぽん</dt><dd>光る玉のにゃんこを助ける。左下の丸い「ゴムでぽん」を指でひっぱってはなすと玉が飛ぶ。ひっぱっている間も、ほかの指でボンちゃんを動かせる(Eキーで自動ねらい)</dd>
-        <dt style="--g:#ff3d8b">ハート</dt><dd>5こ。にゃんこが宇宙人にすいこまれると1こへる。WAVEをクリアすると1こもどる。WAVE30でクリア!</dd>
+        <dt style="--g:#ff3d8b">ハート</dt><dd>にゃんこが宇宙人にすいこまれると1こへる。WAVEをクリアすると1こもどる。WAVE30でクリア!</dd>
+        <dt style="--g:#f2c10d">おでかけ</dt><dd>走るにゃんこにさわる/当てるとボーナス。WAVE10・20・30はボス</dd>
         <dt style="--g:var(--ink)">ボンパンチ</dt><dd>はね返しを4回ためると使える</dd>
       </dl>
     </div>
@@ -160,17 +171,17 @@ button:focus-visible{outline:calc(var(--u)*3) solid var(--alien);outline-offset:
         <b>お知らせ</b>
         <span>制作 2026年10月20日</span>
         <span>公開 2026年10月29日</span>
-        <span>更新 2026年12月8日</span>
+        <span>更新 2026年12月23日</span>
         <span>ハイスコア <span id="bestT">0</span></span>
       </div>
+      <div class="diff"><span>むずかしさ</span><span id="diffBtns" style="display:contents"></span></div>
       <div class="menu">
-        <button id="btnStart" class="wob primary">はじめから</button>
-        <button id="btnCont" class="wob plain" hidden>つづきから</button>
+        <div class="row2"><button id="btnStart" class="wob primary">はじめから</button><button id="btnCont" class="wob plain" hidden>つづきから</button></div>
         <div class="row2"><button id="btnRank" class="wob plain">ランキング</button><button id="btnHow" class="wob plain">あそびかた</button></div>
         <button id="btnCredits" class="wob plain">つくったひと</button>
       </div>
       <p class="hint">マウス・ドラッグ・矢印キーで動かして、ビームをはね返そう</p>
-      <div class="colors"><span>ボンを えらぶ</span><div class="sw" id="swatches"></div></div>
+      <div class="colors"><span>ボンを えらぶ</span><div class="sw" id="swatches"></div><p class="tk" id="bonTk"></p></div>
     </div>
 
     <div id="ovHow" class="ov" hidden>
@@ -181,7 +192,9 @@ button:focus-visible{outline:calc(var(--u)*3) solid var(--alien);outline-offset:
           <li><b style="--g:var(--green)">はね返す</b><span>にゃんこをねらうビームの前に立つと、緑の光で打ち返せる</span></li>
           <li><b style="--g:var(--orb)">ゴムでぽん</b><span>光る玉のにゃんこを助ける。左下の丸い「ゴムでぽん」を指でひっぱって、はなす。ほかの指でボンちゃんも動かせるよ。ねらいは少しずれても当たる</span></li>
           <li><b style="--g:var(--ink)">ボンパンチ</b><span>はね返しを4回ためて、ボタンをおす</span></li>
-          <li><b style="--g:#ff3d8b">ハート</b><span>5こ。にゃんこがすいこまれると1こへる。WAVEをクリアすると1こもどる。WAVE30でクリア!</span></li>
+          <li><b style="--g:#ff3d8b">ハート</b><span>にゃんこがすいこまれると1こへる。WAVEをクリアすると1こもどる。WAVE30でクリア!(はじめの数は むずかしさで かわる)</span></li>
+          <li><b style="--g:#f2c10d">おでかけ</b><span>走っていくにゃんこに ボンちゃんがさわる か、ゴムでぽんを当てるとボーナス。きんのにゃんこは ハート+1</span></li>
+          <li><b style="--g:#e5383b">ボス</b><span>WAVE10・20・30は 大きな宇宙人。たおすとハート+2</span></li>
         </ul>
         <div style="text-align:center"><button id="btnHowBack" class="wob primary">もどる</button></div>
       </div>
@@ -226,6 +239,7 @@ button:focus-visible{outline:calc(var(--u)*3) solid var(--alien);outline-offset:
         <p class="nm" id="nmRow" hidden><span id="nmLab"></span> なまえ <input id="nameIn" maxlength="8" placeholder="モブボン" autocomplete="off"></p>
         <div style="display:flex;gap:calc(var(--u)*12);justify-content:center;flex-wrap:wrap">
           <button id="btnRetry" class="wob primary">もういちど</button>
+          <button id="btnShare" class="wob primary" style="background:#fff6c9;color:var(--ink)">シェア</button>
           <button id="btnRank2" class="wob primary" style="background:var(--paper);color:var(--ink)">ランキング</button>
           <button id="btnTitle2" class="wob primary" style="background:var(--paper);color:var(--ink)">タイトルへ</button>
         </div>
@@ -238,6 +252,7 @@ button:focus-visible{outline:calc(var(--u)*3) solid var(--alien);outline-offset:
         <p>スコア <b id="eScore">0</b><br>ボンちゃんが にゃんこたちを まもりきった!</p>
         <div style="display:flex;gap:calc(var(--u)*12);justify-content:center;flex-wrap:wrap">
           <button id="btnEndCont" class="wob primary">つづけて あそぶ</button>
+          <button id="btnShare2" class="wob primary" style="background:#fff6c9;color:var(--ink)">シェア</button>
           <button id="btnEndTitle" class="wob primary" style="background:var(--paper);color:var(--ink)">きろくして タイトルへ</button>
         </div>
       </div>
@@ -437,7 +452,7 @@ const SCENES = [buildScene(0), buildScene(1)];
 function drawCat(c, x, y, type, o = {}) {
   const s = o.s || 1, pul = o.pul || 0, mood = o.mood || '';
   c.save(); c.translate(x, y); c.scale(s * (1 + pul * .05), s * (1 - pul * .04));
-  const fill = type === 'black' ? INK : type === 'tora' ? '#f1c288' : '#ffffff';
+  const fill = type === 'black' ? INK : type === 'tora' ? '#f1c288' : type === 'gold' ? '#ffd84d' : '#ffffff';
   const earFill = type === 'black' || type === 'hachi' ? INK : fill;
   for (const sx of [-1, 1]) { poly(c, [[sx * 16, -8], [sx * 15, -27], [sx * 3, -15]], .7); paint(c, earFill, 2.4); }
   blob(c, 0, 0, 20, 16.5, .7, 16); paint(c, fill, 2.6);
@@ -521,11 +536,13 @@ function drawUFO(c, u) {
     const on = Math.floor(G.time * 4 + i + u.id) % 4;
     c.beginPath(); c.arc(x, yy + 3, 4.6, 0, 6.3); paint(c, BEAMS[(i + 2 + on) % 4], 1.8);
   }
+  if (u.boss) { c.strokeStyle = 'rgba(229,56,59,' + (.55 + .3 * Math.sin(G.time * 6)) + ')'; c.lineWidth = 5; c.beginPath(); c.ellipse(0, 8, 106, 28, 0, 0, 6.3); c.stroke(); }
   if (u.flash > 0) { c.fillStyle = 'rgba(134,217,242,' + (u.flash * 1.6) + ')'; c.beginPath(); c.ellipse(0, 6, 100, 24, 0, 0, 6.3); c.fill(); }
   // hp bar
   if (u.state !== 'idle') {
     c.beginPath(); poly(c, [[-38, -62], [38, -62], [38, -52], [-38, -52]], .5); paint(c, '#fff', 2);
     c.fillStyle = ALIEN; c.fillRect(-36, -60, 72 * clamp(u.hp / u.max, 0, 1), 6);
+    if (u.boss) txt(c, 'BOSS', 0, -74, 20, '#e5383b', 'center', false);
   }
   c.restore();
 }
@@ -566,7 +583,7 @@ function drawPaw(c, p) {
 
 const BON_YMIN = 470, BON_YMAX = 860;
 function bonK(y) { return .34 + .08 * clamp((y - BON_YMIN) / (BON_YMAX - BON_YMIN), 0, 1); }
-function bonCircle() { const k = bonK(bon.y); return { x: bon.x, y: bon.y - 75 * k, r: 105 * k + 10, k }; }
+function bonCircle() { const k = bonK(bon.y); return { x: bon.x, y: bon.y - 75 * k, r: (105 * k + 10) * (trait().refl || 1), k }; }
 
 function drawBon(c) {
   const k = bonK(bon.y), bc = bonCircle();
@@ -596,6 +613,7 @@ function drawBon(c) {
 /* ---------- state ---------- */
 const G = { state: 'title', time: 0, boil: 0, wave: 0, score: 0, best: 0, combo: 0, gauge: 0, pulse: 0, cats: [], occ: [], ufos: [], bolts: [], paws: [], parts: [], escapes: [], bannerT: 0, banner: '', sub: '', shake: 0, flash: 0, clearT: 0, hopT: 5, nid: 1, rs: null, shots: [], cd: 0, lives: 5, heartFlash: 0, won: false };
 const bon = { x: 270, y: 800, tx: 270, ty: 800, vx: 0, swing: 0 };
+G.vis = []; G.visT = 10; G.maxLives = 5;
 const BONCOLS = [['red', 'おこボン', '#e5383b'], ['blue', 'ひょえボン', '#2f6fe4'], ['yellow', 'にこボン', '#f2c10d'], ['green', 'もぐボン', '#1fae55'], ['purple', 'ねむボン', '#8e4ec6'], ['pink', 'てれボン', '#ff6fa8'], ['rainbow', 'にじボン', ''], ['olive', 'さくしゃボン', '#7a7a1f']];
 let bonColId = 'olive'; try { const v = localStorage.getItem('bon-ufo-color'); if (BONCOLS.some(x => x[0] === v)) bonColId = v; } catch (e) {}
 const bonMain = () => bonColId === 'rainbow' ? 'hsl(' + ((G.time * 90) % 360) + ',85%,55%)' : (BONCOLS.find(x => x[0] === bonColId) || BONCOLS[7])[2];
@@ -672,7 +690,9 @@ const SFX = {
   boom() { noise(.6, .18, 0, 200); tone('sawtooth', 260, 40, .6, .1); },
   punch() { tone('sine', 300, 60, .18, .18); noise(.1, .09, 0, 1500); [900, 700].forEach((f, i) => tone('triangle', f, f * 1.5, .12, .07, .1 + i * .08)); },
   clear() { [523, 659, 784, 1047].forEach((f, i) => tone('triangle', f, f, .18, .09, i * .1)); },
-  over() { [392, 330, 262, 196].forEach((f, i) => tone('sine', f, f * .98, .35, .09, i * .22)); },
+  boss() { tone('sawtooth', 110, 52, .9, .1); tone('square', 220, 110, .6, .05, .1); [196, 196, 185].forEach((f, i) => tone('triangle', f, f, .22, .07, .5 + i * .25)); },
+  fanfare() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone('triangle', f, f, i === 6 ? .6 : .18, .09, i * .14)); [262, 330, 392].forEach((f, i) => tone('sine', f, f, .9, .05, .6 + i * .02)); },
+  over() { [392, 330, 262, 196].forEach((f, i) => tone('sine', f, f * .98, .35, .09, i * .22)); noise(.4, .08, .75, 300); tone('sawtooth', 120, 40, .9, .08, .8); },
 };
 
 /* ---------- effects ---------- */
@@ -706,12 +726,38 @@ const groundCats = () => G.cats.filter(c => c.state === 'spot' || c.state === 'h
 
 function capture(cat, ufo) {
   G.occ[cat.spot] = null; cat.state = 'orb'; cat.owner = ufo; cat.tg = false; cat.t = 0;
-  cat.v = Math.min(220, 100 + 8 * G.wave); G.combo = 0;
+  cat.v = Math.min(220, 100 + 8 * G.wave) * (trait().orbv || 1); G.combo = 0;
   burst(cat.x, cat.y, [ORB, '#fff'], 14, 200); ring(cat.x, cat.y, ORB, 10, 60, .45); pop(cat.x, cat.y - 36, 'ひゃっ!', INK, 26);
   SFX.abduct(); SFX.sadMeow();
 }
 const LIVES = 5;
 const SLING = { MAXPULL: 120, MINPULL: 20, G: 760, CD: .7, R: 9 };
+const DIFFS = { easy: { n: 'やさしい', lives: 6, charge: 1.3, hp: .85, fire: 1.25 }, normal: { n: 'ふつう', lives: 5, charge: 1, hp: 1, fire: 1 }, hard: { n: 'むずかしい', lives: 4, charge: .8, hp: 1.15, fire: .8 } };
+let diffId = 'normal'; try { const v = localStorage.getItem('bon-ufo-diff'); if (DIFFS[v]) diffId = v; } catch (e) {}
+const DF = () => DIFFS[diffId];
+const TRAITS = {
+  red: { t: 'ボンパンチが たまりやすい', gauge: 35 }, blue: { t: 'ゴムでぽんが はやく もどる', cd: .45 }, yellow: { t: 'クリアボーナスが 1.5ばい', bonus: 1.5 },
+  green: { t: 'ハートが 1こ おおい', life: 1 }, purple: { t: 'すいこまれるのが ゆっくり', orbv: .8 }, pink: { t: 'よこく線が ながく みえる', tele: 10 },
+  rainbow: { t: 'はね返しの はんいが ひろい', refl: 1.15 }, olive: { t: 'ゴムでぽんが あたりやすい', hit: 1.2 }
+};
+const trait = () => TRAITS[bonColId] || TRAITS.olive;
+const slingCD = () => trait().cd || SLING.CD;
+const maxLives = () => DF().lives + (trait().life || 0);
+const isBoss = w => w > 0 && w % 10 === 0;
+const VKINDS = { run: { sp: 330, s: 1, pts: 150, type: 'tora', nm: 'はしるにゃんこ' }, fat: { sp: 95, s: 1.5, pts: 80, type: 'white', nm: 'ふとったにゃんこ' }, gold: { sp: 430, s: 1.15, pts: 400, type: 'gold', nm: 'きんのにゃんこ' } };
+function spawnVisitor() {
+  if (G.wave < 2) return;
+  const r = Math.random(), kind = G.wave >= 5 && r < .18 ? 'gold' : r < .6 ? 'run' : 'fat', dir = Math.random() < .5 ? 1 : -1;
+  G.vis.push({ id: G.nid++, kind, x: dir > 0 ? -60 : W + 60, y: rnd(570, 830), dir, hop: Math.random() * 6, hy: 0 });
+}
+function collectVisitor(v) {
+  const k = VKINDS[v.kind], gold = v.kind === 'gold'; v.dead = true; G.score += k.pts;
+  burst(v.x, v.y - 20, gold ? ['#ffd84d', '#fff', '#ff3d8b'] : [GREEN, '#fff'], 16, 260); ring(v.x, v.y - 20, gold ? '#ffd84d' : GREEN, 10, 70, .45);
+  pop(v.x, v.y - 70, k.nm + ' +' + k.pts, gold ? '#d99a00' : GREEN, 24, 1.4);
+  if (gold && G.lives < G.maxLives) { G.lives++; pop(v.x, v.y - 100, 'ハート +1', '#ff3d8b', 26, 1.4); }
+  SFX.rescue(); SFX.happyMeow();
+}
+function fireworks(n) { for (let i = 0; i < n; i++) setTimeout(() => { if (G.state === 'title') return; burst(rnd(80, W - 80), rnd(140, 430), ['#ffd84d', '#ff3d8b', '#8e4ec6', '#2f6fe4', '#fff'], 22, 340, 1); tone('sine', 500 + Math.random() * 400, 1500, .28, .05); noise(.12, .04, 0, 2500); }, i * 320); }
 const anyOrb = () => G.cats.some(c => c.state === 'orb');
 let aimId = null;
 const canAim = () => G.state === 'play' && anyOrb() && G.cd <= 0;
@@ -727,7 +773,7 @@ function padEnd(e) {
 function quickShot() {
   if (!canAim()) return; const o = bonCircle(), orb = G.cats.filter(c => c.state === 'orb').sort((p, q) => Math.hypot(p.x - o.x, p.y - o.y) - Math.hypot(q.x - o.x, q.y - o.y))[0];
   const dx = orb.x - o.x, dy = orb.y - o.y, l = Math.hypot(dx, dy) || 1, sp = 1100;
-  G.shots.push({ x: o.x, y: o.y - o.r * .3, vx: dx / l * sp, vy: dy / l * sp, t: 0 }); G.cd = SLING.CD; SFX.fire(); SFX.whoosh();
+  G.shots.push({ x: o.x, y: o.y - o.r * .3, vx: dx / l * sp, vy: dy / l * sp, t: 0 }); G.cd = slingCD(); SFX.fire(); SFX.whoosh();
 }
 function aimSet(e, start) {
   const a = G.rs; if (!a) return; const r = canvas.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
@@ -740,7 +786,7 @@ function aimFire() {
   const a = G.rs; if (!a) return; a.drag = false;
   if (a.pull < SLING.MINPULL) { a.pull = 0; G.rs = null; return; }
   const p = slingPoint(), sp = 480 + 820 * a.pull / SLING.MAXPULL;
-  G.shots.push({ x: p.x, y: p.y, vx: a.dx * sp, vy: a.dy * sp, t: 0 }); G.rs = null; G.cd = SLING.CD; SFX.fire(); SFX.whoosh();
+  G.shots.push({ x: p.x, y: p.y, vx: a.dx * sp, vy: a.dy * sp, t: 0 }); G.rs = null; G.cd = slingCD(); SFX.fire(); SFX.whoosh();
 }
 function rescue(cat, byPunch) {
   cat.owner = null; hopTo(cat, freeSpot({ x: cat.x, y: cat.y }), .75, 60);
@@ -749,14 +795,14 @@ function rescue(cat, byPunch) {
 }
 
 /* ---------- UFOs ---------- */
-function newUFO(i, n) {
-  const hpBase = Math.round((55 + 22 * G.wave) * (n > 1 ? .75 : 1));
-  return { id: i, x: W * (i + 1) / (n + 1), y: -90, ty: 140 + (i % 2) * 36 + (n === 1 ? 10 : 0), by: 0, s: n > 1 ? .82 : 1, hp: hpBase, max: hpBase, state: 'enter', t: 0, phase: Math.random() * 6, fireIn: 3.5 + i * 1.0, vol: [], queue: [], flash: 0, hurt: 0, loot: [], dead: false, dir: Math.random() < .5 ? -1 : 1, sp: 50 + 7 * G.wave + (n > 1 ? 8 : 0), dur: 1 };
+function newUFO(i, n, boss) {
+  const hpBase = boss ? Math.round(((55 + 22 * G.wave) * 1.8 + 250) * DF().hp) : Math.round((55 + 22 * G.wave) * (n > 1 ? .75 : 1) * DF().hp);
+  return { id: i, boss: !!boss, x: W * (i + 1) / (n + 1), y: -90, ty: boss ? 205 : 140 + (i % 2) * 36 + (n === 1 ? 10 : 0), by: 0, s: boss ? 1.6 : n > 1 ? .82 : 1, hp: hpBase, max: hpBase, state: 'enter', t: 0, phase: Math.random() * 6, fireIn: 3.5 + i * 1.0, vol: [], queue: [], flash: 0, hurt: 0, loot: [], dead: false, dir: Math.random() < .5 ? -1 : 1, sp: (50 + 7 * G.wave + (n > 1 ? 8 : 0)) * (boss ? .75 : 1), dur: 1 };
 }
 function startWave(w) {
-  G.wave = w; const n = w < 4 ? 1 : w < 8 ? 2 : 3;
-  G.ufos = []; for (let i = 0; i < n; i++) G.ufos.push(newUFO(i, n));
-  G.bolts = []; G.paws = []; G.state = 'play'; G.bannerT = 2.2; G.banner = 'WAVE ' + w; G.sub = ''; SFX.ufoIn(); SFX.waveStart();
+  G.wave = w; const boss = isBoss(w), n = boss ? 1 : w < 4 ? 1 : w < 8 ? 2 : 3;
+  G.ufos = []; for (let i = 0; i < n; i++) G.ufos.push(newUFO(i, n, boss)); G.vis = []; G.visT = rnd(8, 14);
+  G.bolts = []; G.paws = []; G.state = 'play'; G.bannerT = 2.2; G.banner = boss ? 'BOSS WAVE ' + w : 'WAVE ' + w; G.sub = ''; SFX.ufoIn(); SFX.waveStart(); if (boss) SFX.boss();
 }
 function pathPt(p0, p1, type, amp, t) {
   const dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
@@ -767,10 +813,11 @@ function startCharge(u) {
   const avail = G.cats.filter(c => c.state === 'spot' && !c.tg);
   if (!avail.length) { u.fireIn = .8; return; }
   let n = 1; if (G.wave >= 4 && Math.random() < .35) n++; if (G.wave >= 7 && Math.random() < .3) n++; if (G.wave >= 10 && Math.random() < .3) n++;
+  if (u.boss) n += 1 + (G.wave >= 20 ? 1 : 0);
   n = Math.min(n, avail.length);
   const picks = avail.sort(() => Math.random() - .5).slice(0, n), cols = BEAMS.slice().sort(() => Math.random() - .5);
   u.vol = picks.map((cat, i) => { cat.tg = true; const type = G.wave < 3 ? 'arc' : ['arc', 'wave', 's'][(Math.random() * 3) | 0]; return { cat, col: cols[i % 4], type, amp: (Math.random() < .5 ? -1 : 1) * Math.min(120, 22 + 10 * G.wave) }; });
-  u.state = 'charge'; u.t = 0; u.dur = Math.max(.8, 2.1 - .1 * G.wave); SFX.alarm();
+  u.state = 'charge'; u.t = 0; u.dur = Math.max(.8, 2.1 - .1 * G.wave) * DF().charge * (u.boss ? .9 : 1); SFX.alarm();
 }
 function spawnBolt(u, q) {
   const cat = q.cat; if (cat.state !== 'spot') { cat.tg = false; return; }
@@ -784,7 +831,7 @@ function updateUFO(u, dt) {
   u.by = Math.sin(G.time * 2.2 + u.phase) * 5;
   if (u.state === 'enter') { u.t += dt; const k = Math.min(1, u.t / 1.4); u.y = -90 + (u.ty + 90) * (1 - Math.pow(1 - k, 3)); if (k >= 1) { u.state = G.state === 'title' ? 'idle' : 'move'; } return; }
   if (u.state === 'idle' || u.state === 'move') {
-    u.x += u.dir * u.sp * dt; if (u.x > W - 110) u.dir = -1; if (u.x < 110) u.dir = 1;
+    u.x += u.dir * u.sp * dt; const mg = Math.max(110, 100 * u.s + 8); if (u.x > W - mg) u.dir = -1; if (u.x < mg) u.dir = 1;
     if (u.state === 'move') { u.fireIn -= dt; if (u.fireIn <= 0 && G.state === 'play') startCharge(u); }
     return;
   }
@@ -797,7 +844,7 @@ function updateUFO(u, dt) {
   if (u.state === 'fire') {
     u.t += dt;
     for (const q of u.queue) { if (q.done) continue; q.d -= dt; if (q.d <= 0) { q.done = true; spawnBolt(u, q); } }
-    if (u.t >= u.fireDur) { u.state = 'move'; u.queue = []; u.fireIn = Math.max(.9, 3.6 - .2 * G.wave) + Math.random() * 1.4; }
+    if (u.t >= u.fireDur) { u.state = 'move'; u.queue = []; u.fireIn = (Math.max(.9, 3.6 - .2 * G.wave) + Math.random() * 1.4) * DF().fire * (u.boss ? .75 : 1); }
   }
 }
 function hitUFO(u, dmg) {
@@ -822,10 +869,11 @@ function killUFO(u) {
   }
   if (lost) pop(x, y - 110, 'にゃんこ' + lost + 'ひき つれていかれた…', INK, 22, 2.4);
   G.score += 500 * G.wave; pop(x, y - 70, '宇宙人撃退! +' + 500 * G.wave, ALIEN, 30, 1.6);
+  if (u.boss) { G.score += 2000; pop(x, y - 110, 'ボス撃破! +2000', '#e5383b', 34, 2); fireworks(6); }
   if (G.ufos.every(v => v.dead)) {
     G.state = 'clear'; G.clearT = 0; G.bolts.forEach(b => { b.dead = true; });
-    const alive = groundCats().length + G.cats.filter(c => c.state === 'orb').length; G.bonus = 100 * alive; G.score += G.bonus; const healed = G.lives < LIVES; G.lives = Math.min(LIVES, G.lives + 1);
-    writeSave(); G.banner = '宇宙人は逃げていった!'; G.sub = 'にゃんこボーナス +' + G.bonus + (healed ? ' ・ ハート +1' : ''); G.bannerT = 2.6; setTimeout(() => SFX.clear(), 500);
+    const alive = groundCats().length + G.cats.filter(c => c.state === 'orb').length; G.bonus = Math.round(100 * alive * (trait().bonus || 1)); G.score += G.bonus; const healed = G.lives < G.maxLives; G.lives = Math.min(G.maxLives, G.lives + (u.boss ? 2 : 1));
+    writeSave(); G.banner = '宇宙人は逃げていった!'; G.sub = 'にゃんこボーナス +' + G.bonus + (healed ? (u.boss ? ' ・ ハート +2' : ' ・ ハート +1') : ''); G.bannerT = 2.6; setTimeout(() => SFX.clear(), 500);
   }
 }
 
@@ -834,7 +882,7 @@ function reflect(b) {
   b.friendly = true; b.col = GREEN; if (b.cat) b.cat.tg = false;
   G.combo++; const mult = Math.min(G.combo, 8); G.score += 100 * mult;
   b.dmg = 18 + Math.min(G.combo, 5) * 3; b.target = b.from && !b.from.dead ? b.from : null;
-  const wasReady = G.gauge >= 100; G.gauge = Math.min(100, G.gauge + 25); bon.swing = .3; if (!wasReady && G.gauge >= 100) setTimeout(() => SFX.ready(), 180);
+  const wasReady = G.gauge >= 100; G.gauge = Math.min(100, G.gauge + (trait().gauge || 25)); bon.swing = .3; if (!wasReady && G.gauge >= 100) setTimeout(() => SFX.ready(), 180);
   const bc = bonCircle(); ring(bc.x, bc.y, GREEN, bc.r * .6, bc.r * 2, .4); burst(bc.x, bc.y - 10, [GREEN, '#fff'], 12, 280);
   pop(bc.x, bc.y - bc.r - 8, 'はね返し!!' + (G.combo > 1 ? ' ×' + G.combo : ''), GREEN, 28, .9); G.shake = Math.max(G.shake, 3); SFX.reflect(G.combo);
 }
@@ -880,7 +928,7 @@ function update(dt) {
     if (sh.t > .05) { let tg = null, td = 150; for (const c of G.cats) if (c.state === 'orb') { const d = Math.hypot(c.x - sh.x, c.y - sh.y); if (d < td) { td = d; tg = c; } }
       if (tg) { const sp = Math.max(500, Math.hypot(sh.vx, sh.vy)), k = Math.min(1, dt * 8); sh.vx += ((tg.x - sh.x) / td * sp - sh.vx) * k; sh.vy += ((tg.y - sh.y) / td * sp - sh.vy) * k; } }
     sh.x += sh.vx * dt; sh.y += sh.vy * dt;
-    for (const c of G.cats) if (c.state === 'orb' && Math.hypot(c.x - sh.x, c.y - sh.y) < 64 + SLING.R) { rescue(c, false); G.score += 30; pop(c.x, c.y - 66, 'ナイスショット!', '#ff3d8b', 26, 1.1); sh.dead = true; break; }
+    for (const c of G.cats) if (c.state === 'orb' && Math.hypot(c.x - sh.x, c.y - sh.y) < 64 * (trait().hit || 1) + SLING.R) { rescue(c, false); G.score += 30; pop(c.x, c.y - 66, 'ナイスショット!', '#ff3d8b', 26, 1.1); sh.dead = true; break; }
     if (sh.y > H + 40 || sh.x < -40 || sh.x > W + 40 || sh.y < -90 || sh.t > 3.5) sh.dead = true;
   }
   G.shots = G.shots.filter(sh => !sh.dead);
@@ -904,6 +952,16 @@ function update(dt) {
     const cands = G.cats.filter(c => c.state === 'spot' && !c.tg);
     if (cands.length) { const cat = cands[(Math.random() * cands.length) | 0]; const old = cat.spot, ni = freeSpot(); if (ni >= 0) { G.occ[old] = null; hopTo(cat, ni, .6, 44); } }
   }
+
+  // visitors
+  if (G.state === 'play') { G.visT -= dt; if (G.visT <= 0 && !G.ufos.some(u => u.boss)) { G.visT = rnd(14, 22); spawnVisitor(); } }
+  for (const v of G.vis) {
+    const k = VKINDS[v.kind]; v.x += v.dir * k.sp * dt; v.hy = Math.abs(Math.sin(G.time * (v.kind === 'fat' ? 5 : 11) + v.hop)) * (v.kind === 'fat' ? 8 : 16);
+    if (G.state === 'play' && Math.hypot(v.x - bc.x, v.y - 20 - bc.y) < bc.r + 30) { collectVisitor(v); continue; }
+    for (const sh of G.shots) if (!sh.dead && Math.hypot(v.x - sh.x, v.y - 20 - sh.y) < 46 * k.s) { sh.dead = true; collectVisitor(v); break; }
+    if (v.x < -100 || v.x > W + 100) v.dead = true;
+  }
+  G.vis = G.vis.filter(v => !v.dead);
 
   // UFOs
   for (const u of G.ufos) updateUFO(u, dt);
@@ -942,7 +1000,8 @@ function update(dt) {
   G.paws = G.paws.filter(p => !p.dead);
 
   // effects
-  for (const p of G.parts) { p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.type === 'dot') { p.vx *= .96; p.vy = p.vy * .96 + 220 * dt; } }
+  if ((G.state === 'win' || (G.state === 'clear' && isBoss(G.wave))) && Math.random() < dt * 70) G.parts.push({ type: 'conf', x: rnd(0, W), y: -10, vx: rnd(-30, 30), vy: rnd(60, 140), life: 5, max: 5, col: ['#e5383b', '#f2c10d', '#2f6fe4', '#1fae55', '#8e4ec6', '#ff6fa8'][(Math.random() * 6) | 0], rot: rnd(0, 6), vr: rnd(-6, 6), w: rnd(8, 14), h: rnd(5, 9) });
+  for (const p of G.parts) { p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.type === 'dot') { p.vx *= .96; p.vy = p.vy * .96 + 220 * dt; } if (p.type === 'conf') { p.vy = Math.min(p.vy + 120 * dt, 240); p.rot += p.vr * dt; p.x += Math.sin(G.time * 3 + p.rot) * 30 * dt; } }
   G.parts = G.parts.filter(p => p.life > 0);
   for (const e of G.escapes) { e.t += dt; e.x += e.vx * dt; e.y += e.vy * dt; e.vy += 120 * dt; e.rot += dt * 9; }
   G.escapes = G.escapes.filter(e => e.t < 2.2);
@@ -952,6 +1011,24 @@ function update(dt) {
 }
 
 /* ---------- drawing ---------- */
+function drawSky(c) {
+  const w = G.wave; if (w < 10) return;
+  c.save(); c.globalCompositeOperation = 'multiply';
+  const g = c.createLinearGradient(0, 0, 0, H);
+  if (w < 20) { g.addColorStop(0, '#ffb98a'); g.addColorStop(.55, '#ffd9ae'); g.addColorStop(1, '#ffeacb'); }
+  else if (w < 30) { g.addColorStop(0, '#5f74c2'); g.addColorStop(.6, '#8a9bd6'); g.addColorStop(1, '#a9b6e0'); }
+  else { g.addColorStop(0, '#46569f'); g.addColorStop(.6, '#6577bb'); g.addColorStop(1, '#8090c8'); }
+  c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
+  if (w >= 20) {
+    c.save();
+    for (let i = 0; i < 16; i++) {
+      const x = (i * 97 + 31) % W, y = 40 + (i * 53) % 330, sz = 5 + (i % 3) * 2.5; c.globalAlpha = .4 + .5 * (.5 + .5 * Math.sin(G.time * 3 + i * 1.7));
+      c.beginPath(); for (let k = 0; k < 8; k++) { const r = k % 2 ? sz * .35 : sz, a = k * PI / 4; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); c.fillStyle = '#fff6c9'; c.fill();
+    }
+    c.globalAlpha = 1; c.beginPath(); c.arc(448, 180, 26, 0, 6.3); c.fillStyle = '#fff3c4'; c.fill(); c.strokeStyle = INK; c.lineWidth = 2.4; c.stroke();
+    c.restore();
+  }
+}
 function draw() {
   const c = ctx; c.setTransform(RES, 0, 0, RES, 0, 0);
   const sc = SCENES[G.boil % 2];
@@ -971,13 +1048,15 @@ function draw() {
   });
   G.cats.forEach(cat => { if (cat.state === 'orb') { seedFor(200 + cat.id); drawOrb(c, cat.x, cat.y, cat, G.time + cat.id); } });
   c.drawImage(sc.front, 0, 0, W, H);
+  drawSky(c);
+  for (const v of G.vis) { const k = VKINDS[v.kind]; seedFor(900 + v.id % 50); c.save(); c.translate(v.x, v.y - v.hy); if (v.dir < 0) c.scale(-1, 1); drawCat(c, 0, 0, k.type, { s: 1.15 * k.s }); c.restore(); if (v.kind === 'gold') txt(c, '★', v.x, v.y - v.hy - 44 * k.s, 22, '#d99a00', 'center', false); }
 
   // telegraph
   for (const u of G.ufos) if (u.state === 'charge') {
     const k = clamp(u.t / u.dur, 0, 1), mx = u.x, my = u.y + u.by + 22 * u.s;
     for (const v of u.vol) {
       c.save(); c.strokeStyle = v.col; c.lineWidth = 2 + 3 * k; c.globalAlpha = .55 + .35 * Math.sin(G.time * 18) * k; c.setLineDash([12, 9]); c.lineDashOffset = -G.time * 90; c.lineCap = 'round';
-      const vis = G.wave <= 3 ? 1 : G.wave <= 6 ? .75 : G.wave <= 10 ? .55 : G.wave <= 14 ? .4 : 0;
+      const wv = G.wave - (trait().tele || 0), vis = wv <= 3 ? 1 : wv <= 6 ? .75 : wv <= 10 ? .55 : wv <= 14 ? .4 : 0;
       if (vis > 0) { const N = 28; c.beginPath(); for (let i = 0; i <= Math.floor(N * vis); i++) { const q = pathPt([mx, my], [v.cat.x, v.cat.y], v.type, v.amp, i / N); if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); } c.stroke(); }
       c.setLineDash([]); c.globalAlpha = .9; c.lineWidth = 3; c.beginPath(); c.arc(v.cat.x, v.cat.y, 27 - 6 * k, 0, 6.3); c.stroke(); c.restore();
     }
@@ -994,6 +1073,7 @@ function draw() {
     if (p.type === 'dot') { c.fillStyle = p.col; c.strokeStyle = INK; c.lineWidth = 1.2; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.3); c.fill(); c.stroke(); }
     else if (p.type === 'ring') { const r = p.r0 + (p.r1 - p.r0) * (1 - k); c.strokeStyle = p.col; c.lineWidth = 2 + 5 * k; c.beginPath(); c.arc(p.x, p.y, r, 0, 6.3); c.stroke(); }
     else if (p.type === 'puff') { seedFor(Math.floor(p.x * 3 + p.y)); const r = p.r * (1.4 - k * .6); c.beginPath(); blob(c, p.x, p.y, r, r * .9, 1.6, 12); paint(c, '#fff', 2); }
+    else if (p.type === 'conf') { c.translate(p.x, p.y); c.rotate(p.rot); c.fillStyle = p.col; c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
     else if (p.type === 'text') { const s = p.size * (1 + (1 - k) * .08); txt(c, p.text, p.x, p.y, s, p.col, 'center'); }
     c.restore();
   }
@@ -1021,7 +1101,7 @@ function drawHUD(c) {
   seedFor(5); poly(c, [[104, 54], [260, 54], [260, 68], [104, 68]], .6); c.strokeStyle = INK; c.lineWidth = 2.2; c.stroke();
   if (ready) txt(c, 'いまだ!!', 270, 68, 19, GREEN, 'left', false);
   txt(c, 'WAVE ' + G.wave, 524, 96, 20, INK, 'right', false);
-  for (let i = 0; i < LIVES; i++) {
+  for (let i = 0; i < G.maxLives; i++) {
     const hx = 26 + i * 29, hy = 100, hs = 10, full = i < G.lives, blink = G.heartFlash > 0 && i === G.lives && Math.floor(G.time * 12) % 2;
     c.beginPath(); c.moveTo(hx, hy + hs * .9); c.bezierCurveTo(hx - hs * 1.7, hy - hs * .1, hx - hs * .8, hy - hs * 1.3, hx, hy - hs * .35); c.bezierCurveTo(hx + hs * .8, hy - hs * 1.3, hx + hs * 1.7, hy - hs * .1, hx, hy + hs * .9);
     c.fillStyle = full ? '#ff3d8b' : blink ? '#fff' : 'rgba(28,27,34,.1)'; c.fill(); c.strokeStyle = INK; c.lineWidth = 2; c.stroke();
@@ -1062,7 +1142,7 @@ function loadRank() { try { const v = JSON.parse(localStorage.getItem(RANK_KEY) 
 function playerName() { try { return (localStorage.getItem(NAME_KEY) || '').trim() || 'モブボン'; } catch (e) { return 'モブボン'; } }
 function addRank(score, wave) {
   if (score <= 0) return 0;
-  const d = new Date(), e = { s: score, w: wave, n: playerName(), d: (d.getMonth() + 1) + '/' + d.getDate(), id: Date.now() };
+  const d = new Date(), e = { s: score, w: wave, n: playerName(), d: (d.getMonth() + 1) + '/' + d.getDate(), m: diffId, id: Date.now() };
   const list = loadRank(); list.push(e); list.sort((a, b) => b.s - a.s || a.id - b.id);
   const top = list.slice(0, 10); try { localStorage.setItem(RANK_KEY, JSON.stringify(top)); } catch (er) {}
   const i = top.findIndex(x => x.id === e.id); return i < 0 ? 0 : i + 1;
@@ -1072,7 +1152,7 @@ function showRank(mark) {
   if (!list.length) { const d = document.createElement('span'); d.className = 'none'; d.textContent = 'まだ だれも いないよ'; box.appendChild(d); }
   list.forEach((e, i) => {
     const cls = e.id === mark ? 'me' : '';
-    [ (i + 1) + '位', e.n + '  (' + e.d + ')', e.s + '  W' + e.w ].forEach((t, k) => { const sp = document.createElement('span'); sp.textContent = t; if (cls) sp.className = cls; if (k === 2) sp.style.textAlign = 'right'; box.appendChild(sp); });
+    [ (i + 1) + '位', e.n + '  (' + e.d + ')' + (e.m && e.m !== 'normal' && DIFFS[e.m] ? ' ' + DIFFS[e.m].n : ''), e.s + '  W' + e.w ].forEach((t, k) => { const sp = document.createElement('span'); sp.textContent = t; if (cls) sp.className = cls; if (k === 2) sp.style.textAlign = 'right'; box.appendChild(sp); });
   });
   $('ovRank').hidden = false;
 }
@@ -1086,13 +1166,13 @@ $('btnRankBack').addEventListener('click', () => { $('ovRank').hidden = true; })
 /* ---------- flow ---------- */
 function setBest() { $('bestOut').textContent = G.best; $('bestT').textContent = G.best; }
 function setupTitle() {
-  G.state = 'title'; G.wave = 0; G.score = 0; G.gauge = 0; G.combo = 0; G.bolts = []; G.paws = []; G.parts = []; G.escapes = [];
+  G.state = 'title'; G.vis = []; $('c').classList.remove('dim'); G.wave = 0; G.score = 0; G.gauge = 0; G.combo = 0; G.bolts = []; G.paws = []; G.parts = []; G.escapes = [];
   initCats(); const u = newUFO(0, 1); u.state = 'enter'; u.s = 1; G.ufos = [u];
   bon.x = bon.tx = 270; bon.y = bon.ty = 800;
 }
 const SAVE_KEY = 'bon-ufo-save';
 function loadSave() { try { const v = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); return v && v.wave > 1 ? v : null; } catch (e) { return null; } }
-function writeSave() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ wave: G.wave + 1, score: G.score, gauge: G.gauge, lives: G.lives, cats: G.cats.filter(c => c.state !== 'lost' && c.state !== 'gone').map(c => c.type) })); } catch (e) {} }
+function writeSave() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ wave: G.wave + 1, score: G.score, gauge: G.gauge, lives: G.lives, diff: diffId, cats: G.cats.filter(c => c.state !== 'lost' && c.state !== 'gone').map(c => c.type) })); } catch (e) {} }
 function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
 function showTitle() {
   setupTitle();
@@ -1102,7 +1182,8 @@ function showTitle() {
 }
 function startGame(cont) {
   const sv = cont ? loadSave() : null; if (!cont) clearSave();
-  ac(); SFX.start(); G.rs = null; G.shots = []; G.cd = 0; initCats(sv && sv.cats && sv.cats.length ? sv.cats : undefined); G.score = sv ? sv.score : 0; G.gauge = sv ? Math.min(100, sv.gauge || 0) : 0; G.lives = sv ? Math.max(1, Math.min(LIVES, sv.lives || LIVES)) : LIVES; G.heartFlash = 0; G.won = !!(sv && sv.wave > 30); G.combo = 0; G.hopT = 5; G.parts = []; G.escapes = [];
+  if (sv && sv.diff && DIFFS[sv.diff]) diffId = sv.diff; $('c').classList.remove('dim'); G.vis = [];
+  ac(); SFX.start(); G.rs = null; G.shots = []; G.cd = 0; initCats(sv && sv.cats && sv.cats.length ? sv.cats : undefined); G.score = sv ? sv.score : 0; G.gauge = sv ? Math.min(100, sv.gauge || 0) : 0; G.maxLives = maxLives(); G.lives = sv ? Math.max(1, Math.min(G.maxLives, sv.lives || G.maxLives)) : G.maxLives; G.heartFlash = 0; G.won = !!(sv && sv.wave > 30); G.combo = 0; G.hopT = 5; G.parts = []; G.escapes = [];
   bon.x = bon.tx = 270; bon.y = bon.ty = 800; startWave(sv ? sv.wave : 1);
   $('ovStart').hidden = true; $('ovOver').hidden = true; $('ovEnd').hidden = true; $('ovHow').hidden = true; $('ovPause').hidden = true; $('ovCredits').hidden = true; $('ovRank').hidden = true; $('btnPause').hidden = false;
   if (bgmOn) BGM.play();
@@ -1113,17 +1194,17 @@ function recordRun() {
   recordRun.isBest = isBest; return rk;
 }
 function gameOver() {
-  G.state = 'over'; SFX.over(); clearSave();
+  G.state = 'over'; SFX.over(); clearSave(); G.shake = 12; $('c').classList.add('dim');
   const rk = recordRun(), isBest = recordRun.isBest;
   $('oKick').textContent = G.lives <= 0 ? 'ハートが なくなった…' : 'にゃんこが 全員さらわれた…';
   $('oScore').textContent = G.score; setBest();
-  $('oInfo').textContent = 'WAVE ' + G.wave + ' まで ・ ハイスコア ' + G.best + (isBest ? '（更新!）' : '');
+  $('oInfo').textContent = DF().n + ' ・ WAVE ' + G.wave + ' まで ・ ハイスコア ' + G.best + (isBest ? '（更新!）' : '');
   const nm = playerName(); $('nameIn').value = nm === 'モブボン' ? '' : nm;
   $('nmLab').textContent = rk ? 'ランキング ' + rk + '位!' : ''; $('nmRow').hidden = !rk;
   $('ovOver').hidden = false; if (!rk) $('btnRetry').focus({ preventScroll: true });
 }
 function showEnd() {
-  G.state = 'win'; G.won = true; $('eScore').textContent = G.score; $('ovEnd').hidden = false; SFX.clear();
+  G.state = 'win'; G.won = true; $('eScore').textContent = G.score; $('ovEnd').hidden = false; SFX.fanfare(); fireworks(8);
 }
 function setPause(p) {
   if (p && G.state === 'play') { G.state = 'pause'; SFX.pause(); $('ovPause').hidden = false; BGM.pause(); $('btnPause').setAttribute('aria-pressed', 'true'); }
@@ -1135,12 +1216,23 @@ $('btnRetry').addEventListener('click', () => startGame(false));
 (function () {
   const box = $('swatches');
   const paint = b => { const id = b.dataset.id; b.firstChild.style.background = id === 'rainbow' ? 'conic-gradient(#e5383b,#f2c10d,#1fae55,#2f6fe4,#8e4ec6,#ff6fa8,#e5383b)' : BONCOLS.find(x => x[0] === id)[2]; };
-  const mark = () => { box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === bonColId))); };
+  const mark = () => { box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === bonColId))); $('bonTk').textContent = 'とくぎ: ' + trait().t; };
   for (const [id, nm] of BONCOLS) { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; b.innerHTML = '<span class="dot"></span><span></span>'; b.lastChild.textContent = nm; b.setAttribute('aria-label', nm); paint(b); b.addEventListener('click', () => { bonColId = id; try { localStorage.setItem('bon-ufo-color', id); } catch (e) {} mark(); SFX.click(); }); box.appendChild(b); }
   mark();
+  const db = $('diffBtns');
+  const markD = () => db.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === diffId)));
+  for (const id of ['easy', 'normal', 'hard']) { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; b.textContent = DIFFS[id].n; b.addEventListener('click', () => { diffId = id; try { localStorage.setItem('bon-ufo-diff', id); } catch (e) {} markD(); SFX.click(); }); db.appendChild(b); }
+  markD();
 })();
 $('btnHow').addEventListener('click', () => { $('ovHow').hidden = false; });
-$('btnHowBack').addEventListener('click', () => { $('ovHow').hidden = true; });
+$('btnHowBack').addEventListener('click', () => { $('ovHow').hidden = true; try { localStorage.setItem('bon-ufo-seen', '1'); } catch (e) {} });
+function shareScore() {
+  const bn = BONCOLS.find(x => x[0] === bonColId)[1], url = /^https?:/.test(location.href) ? location.href.split('#')[0] : 'https://bonkurarin.github.io/bon-nyanko/';
+  const text = 'にゃんこガーディアン ' + bn + 'で ' + DF().n + ' WAVE' + G.wave + ' ・ ' + G.score + '点! #にゃんこガーディアン';
+  if (navigator.share) { navigator.share({ text, url }).catch(() => {}); }
+  else window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank', 'noopener');
+}
+$('btnShare').addEventListener('click', shareScore); $('btnShare2').addEventListener('click', shareScore);
 $('btnEndCont').addEventListener('click', () => { $('ovEnd').hidden = true; startWave(G.wave + 1); });
 $('btnEndTitle').addEventListener('click', () => { recordRun(); showTitle(); });
 $('btnCredits').addEventListener('click', () => { $('ovCredits').hidden = false; });
@@ -1193,9 +1285,10 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 setupTitle(); $('btnCont').hidden = !loadSave(); setBest();
+try { if (!localStorage.getItem('bon-ufo-seen')) $('ovHow').hidden = false; } catch (e) {}
 addEventListener('pointerdown', () => { if (bgmOn && G.state !== 'pause') BGM.play(); });
 addEventListener('keydown', () => { if (bgmOn && G.state !== 'pause') BGM.play(); });
-window.__game = { BGM, G, bon, startGame, showTitle, doPunch, SPOTS, gameOver };
+window.__game = { startWave, SFX, BGM, G, bon, startGame, showTitle, doPunch, SPOTS, gameOver };
 requestAnimationFrame(frame);
 })();
 </script>
