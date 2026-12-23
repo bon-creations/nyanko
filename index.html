@@ -726,7 +726,7 @@ const groundCats = () => G.cats.filter(c => c.state === 'spot' || c.state === 'h
 
 function capture(cat, ufo) {
   G.occ[cat.spot] = null; cat.state = 'orb'; cat.owner = ufo; cat.tg = false; cat.t = 0;
-  cat.v = Math.min(220, 100 + 8 * G.wave) * (trait().orbv || 1); G.combo = 0;
+  cat.v = Math.min(220, 100 + 8 * G.wave); G.combo = 0;
   burst(cat.x, cat.y, [ORB, '#fff'], 14, 200); ring(cat.x, cat.y, ORB, 10, 60, .45); pop(cat.x, cat.y - 36, 'ひゃっ!', INK, 26);
   SFX.abduct(); SFX.sadMeow();
 }
@@ -736,9 +736,9 @@ const DIFFS = { easy: { n: 'やさしい', lives: 6, charge: 1.3, hp: .85, fire:
 let diffId = 'normal'; try { const v = localStorage.getItem('bon-ufo-diff'); if (DIFFS[v]) diffId = v; } catch (e) {}
 const DF = () => DIFFS[diffId];
 const TRAITS = {
-  red: { t: 'ボンパンチが たまりやすい', gauge: 35 }, blue: { t: 'ゴムでぽんが はやく もどる', cd: .45 }, yellow: { t: 'クリアボーナスが 1.5ばい', bonus: 1.5 },
-  green: { t: 'ハートが 1こ おおい', life: 1 }, purple: { t: 'すいこまれるのが ゆっくり', orbv: .8 }, pink: { t: 'よこく線が ながく みえる', tele: 10 },
-  rainbow: { t: 'はね返しの はんいが ひろい', refl: 1.15 }, olive: { t: 'ゴムでぽんが あたりやすい', hit: 1.2 }
+  red: { t: 'ボンパンチの いりょくが おおきい', punch: 1.6 }, blue: { t: 'ゴムでぽんの たまが おおきい', ball: 2 }, yellow: { t: 'おでかけにゃんこの てんが 2ばい', visPts: 2 },
+  green: { t: 'ハートが 1こ おおい', life: 1 }, purple: { t: '宇宙人のビームが おそい', bolt: .7 }, pink: { t: 'よこく線が ずっと きえない', teleAll: 1 },
+  rainbow: { t: 'はね返しで 宇宙人に 大ダメージ', rdmg: 2.5 }, olive: { t: 'ぜんぶの とくぎが ちょっとずつ', punch: 1.15, ball: 1.25, visPts: 1.25, bolt: .9, rdmg: 1.25, gauge: 28, cd: .62, hit: 1.1 }
 };
 const trait = () => TRAITS[bonColId] || TRAITS.olive;
 const slingCD = () => trait().cd || SLING.CD;
@@ -751,9 +751,9 @@ function spawnVisitor() {
   G.vis.push({ id: G.nid++, kind, x: dir > 0 ? -60 : W + 60, y: rnd(570, 830), dir, hop: Math.random() * 6, hy: 0 });
 }
 function collectVisitor(v) {
-  const k = VKINDS[v.kind], gold = v.kind === 'gold'; v.dead = true; G.score += k.pts;
+  const k = VKINDS[v.kind], gold = v.kind === 'gold'; v.dead = true; G.score += Math.round(k.pts * (trait().visPts || 1));
   burst(v.x, v.y - 20, gold ? ['#ffd84d', '#fff', '#ff3d8b'] : [GREEN, '#fff'], 16, 260); ring(v.x, v.y - 20, gold ? '#ffd84d' : GREEN, 10, 70, .45);
-  pop(v.x, v.y - 70, k.nm + ' +' + k.pts, gold ? '#d99a00' : GREEN, 24, 1.4);
+  pop(v.x, v.y - 70, k.nm + ' +' + Math.round(k.pts * (trait().visPts || 1)), gold ? '#d99a00' : GREEN, 24, 1.4);
   if (gold && G.lives < G.maxLives) { G.lives++; pop(v.x, v.y - 100, 'ハート +1', '#ff3d8b', 26, 1.4); }
   SFX.rescue(); SFX.happyMeow();
 }
@@ -821,7 +821,7 @@ function startCharge(u) {
 }
 function spawnBolt(u, q) {
   const cat = q.cat; if (cat.state !== 'spot') { cat.tg = false; return; }
-  const mx = u.x, my = u.y + u.by + 22 * u.s, d = Math.hypot(cat.x - mx, cat.y - my) || 1, sp = Math.min(820, 300 + 32 * G.wave);
+  const mx = u.x, my = u.y + u.by + 22 * u.s, d = Math.hypot(cat.x - mx, cat.y - my) || 1, sp = Math.min(820, 300 + 32 * G.wave) * (trait().bolt || 1);
   G.bolts.push({ id: G.nid++, x: mx, y: my, vx: (cat.x - mx) / d * sp, vy: (cat.y - my) / d * sp, p0: [mx, my], p1: [cat.x, cat.y], type: q.type, amp: q.amp, t: 0, T: d / sp * 1.2, col: q.col, cat, from: u, friendly: false, life: 0 });
   SFX.fire();
 }
@@ -872,7 +872,7 @@ function killUFO(u) {
   if (u.boss) { G.score += 2000; pop(x, y - 110, 'ボス撃破! +2000', '#e5383b', 34, 2); fireworks(6); }
   if (G.ufos.every(v => v.dead)) {
     G.state = 'clear'; G.clearT = 0; G.bolts.forEach(b => { b.dead = true; });
-    const alive = groundCats().length + G.cats.filter(c => c.state === 'orb').length; G.bonus = Math.round(100 * alive * (trait().bonus || 1)); G.score += G.bonus; const healed = G.lives < G.maxLives; G.lives = Math.min(G.maxLives, G.lives + (u.boss ? 2 : 1));
+    const alive = groundCats().length + G.cats.filter(c => c.state === 'orb').length; G.bonus = 100 * alive; G.score += G.bonus; const healed = G.lives < G.maxLives; G.lives = Math.min(G.maxLives, G.lives + (u.boss ? 2 : 1));
     writeSave(); G.banner = '宇宙人は逃げていった!'; G.sub = 'にゃんこボーナス +' + G.bonus + (healed ? (u.boss ? ' ・ ハート +2' : ' ・ ハート +1') : ''); G.bannerT = 2.6; setTimeout(() => SFX.clear(), 500);
   }
 }
@@ -881,7 +881,7 @@ function killUFO(u) {
 function reflect(b) {
   b.friendly = true; b.col = GREEN; if (b.cat) b.cat.tg = false;
   G.combo++; const mult = Math.min(G.combo, 8); G.score += 100 * mult;
-  b.dmg = 18 + Math.min(G.combo, 5) * 3; b.target = b.from && !b.from.dead ? b.from : null;
+  b.dmg = Math.round((18 + Math.min(G.combo, 5) * 3) * (trait().rdmg || 1)); b.target = b.from && !b.from.dead ? b.from : null;
   const wasReady = G.gauge >= 100; G.gauge = Math.min(100, G.gauge + (trait().gauge || 25)); bon.swing = .3; if (!wasReady && G.gauge >= 100) setTimeout(() => SFX.ready(), 180);
   const bc = bonCircle(); ring(bc.x, bc.y, GREEN, bc.r * .6, bc.r * 2, .4); burst(bc.x, bc.y - 10, [GREEN, '#fff'], 12, 280);
   pop(bc.x, bc.y - bc.r - 8, 'はね返し!!' + (G.combo > 1 ? ' ×' + G.combo : ''), GREEN, 28, .9); G.shake = Math.max(G.shake, 3); SFX.reflect(G.combo);
@@ -893,7 +893,7 @@ function doPunch() {
   groundCats().slice(0, 4).forEach((_, i) => meow(520 + i * 110, .26, .16, .12 + i * .09));
   const cats = groundCats(); let i = 0;
   bon.swing = .3; SFX.whoosh();
-  G.ufos.filter(u => !u.dead).forEach((u, n) => G.paws.push({ id: G.nid++, fist: true, x: bon.x, y: bon.y - 100 * bonK(bon.y), vx: 0, vy: -500, delay: n * .12, dmg: 70, target: u }));
+  G.ufos.filter(u => !u.dead).forEach((u, n) => G.paws.push({ id: G.nid++, fist: true, x: bon.x, y: bon.y - 100 * bonK(bon.y), vx: 0, vy: -500, delay: n * .12, dmg: Math.round(70 * (trait().punch || 1)), target: u }));
   for (const c of cats) { c.jump = .5; puff(c.x, c.y, 14, .45); i++; }
   for (const b of G.bolts) if (!b.friendly) { b.dead = true; if (b.cat) b.cat.tg = false; puff(b.x, b.y, 14, .5); }
   for (const c of G.cats) if (c.state === 'orb') { rescue(c, true); G.score += 40; pop(c.x, c.y - 30, 'たすけた! +40', GREEN, 26, 1); }
@@ -928,7 +928,7 @@ function update(dt) {
     if (sh.t > .05) { let tg = null, td = 150; for (const c of G.cats) if (c.state === 'orb') { const d = Math.hypot(c.x - sh.x, c.y - sh.y); if (d < td) { td = d; tg = c; } }
       if (tg) { const sp = Math.max(500, Math.hypot(sh.vx, sh.vy)), k = Math.min(1, dt * 8); sh.vx += ((tg.x - sh.x) / td * sp - sh.vx) * k; sh.vy += ((tg.y - sh.y) / td * sp - sh.vy) * k; } }
     sh.x += sh.vx * dt; sh.y += sh.vy * dt;
-    for (const c of G.cats) if (c.state === 'orb' && Math.hypot(c.x - sh.x, c.y - sh.y) < 64 * (trait().hit || 1) + SLING.R) { rescue(c, false); G.score += 30; pop(c.x, c.y - 66, 'ナイスショット!', '#ff3d8b', 26, 1.1); sh.dead = true; break; }
+    for (const c of G.cats) if (c.state === 'orb' && Math.hypot(c.x - sh.x, c.y - sh.y) < 64 * (trait().hit || 1) + SLING.R * (trait().ball || 1) + ((trait().ball || 1) > 1 ? 10 : 0)) { rescue(c, false); G.score += 30; pop(c.x, c.y - 66, 'ナイスショット!', '#ff3d8b', 26, 1.1); sh.dead = true; break; }
     if (sh.y > H + 40 || sh.x < -40 || sh.x > W + 40 || sh.y < -90 || sh.t > 3.5) sh.dead = true;
   }
   G.shots = G.shots.filter(sh => !sh.dead);
@@ -1056,7 +1056,7 @@ function draw() {
     const k = clamp(u.t / u.dur, 0, 1), mx = u.x, my = u.y + u.by + 22 * u.s;
     for (const v of u.vol) {
       c.save(); c.strokeStyle = v.col; c.lineWidth = 2 + 3 * k; c.globalAlpha = .55 + .35 * Math.sin(G.time * 18) * k; c.setLineDash([12, 9]); c.lineDashOffset = -G.time * 90; c.lineCap = 'round';
-      const wv = G.wave - (trait().tele || 0), vis = wv <= 3 ? 1 : wv <= 6 ? .75 : wv <= 10 ? .55 : wv <= 14 ? .4 : 0;
+      const wv = G.wave - (trait().tele || 0), vis = trait().teleAll ? 1 : wv <= 3 ? 1 : wv <= 6 ? .75 : wv <= 10 ? .55 : wv <= 14 ? .4 : 0;
       if (vis > 0) { const N = 28; c.beginPath(); for (let i = 0; i <= Math.floor(N * vis); i++) { const q = pathPt([mx, my], [v.cat.x, v.cat.y], v.type, v.amp, i / N); if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); } c.stroke(); }
       c.setLineDash([]); c.globalAlpha = .9; c.lineWidth = 3; c.beginPath(); c.arc(v.cat.x, v.cat.y, 27 - 6 * k, 0, 6.3); c.stroke(); c.restore();
     }
@@ -1112,7 +1112,7 @@ function drawHUD(c) {
   const lab = G.rs ? 'はなして!' : G.cd > 0 && G.state === 'play' ? 'じゅんび…' : any && G.state === 'play' ? 'ひっぱる!' : 'ゴムでぽん'; if (rb.textContent !== lab) rb.textContent = lab;
 }
 function drawSling(c) {
-  for (const sh of G.shots) { c.save(); c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = 2.8; c.beginPath(); c.arc(sh.x, sh.y, SLING.R, 0, 6.3); c.fill(); c.stroke(); c.restore(); }
+  for (const sh of G.shots) { c.save(); c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = 2.8; c.beginPath(); c.arc(sh.x, sh.y, SLING.R * (trait().ball || 1), 0, 6.3); c.fill(); c.stroke(); c.restore(); }
   const a = G.rs; if (!a || G.state !== 'play') return;
   const o = bonCircle(), p = slingPoint(), fy = o.y - o.r * .3, tl = { x: o.x - 17, y: fy - 22 }, tr = { x: o.x + 17, y: fy - 22 };
   c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
