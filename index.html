@@ -143,7 +143,7 @@ button:focus-visible{outline:calc(var(--u)*3) solid var(--alien);outline-offset:
         <dt style="--g:var(--green)">うごかす</dt><dd>マウスを動かす（クリック不要）／矢印キー・WASD</dd>
         <dt style="--g:var(--green)">はね返す</dt><dd>にゃんこをねらうビームの前に立つと、緑の光で打ち返せる</dd>
         <dt style="--g:var(--orb)">ゴムでぽん</dt><dd>光る玉のにゃんこを助ける。左下の丸い「ゴムでぽん」を指でひっぱってはなすと玉が飛ぶ。ひっぱっている間も、ほかの指でボンちゃんを動かせる(Eキーで自動ねらい)</dd>
-        <dt style="--g:#ff3d8b">ハート</dt><dd>にゃんこが宇宙人にすいこまれると1こへる。WAVEをクリアすると1こもどる。WAVE30でクリア!</dd>
+        <dt style="--g:#ff3d8b">ハート</dt><dd>にゃんこがユーフォーにすいこまれると1こへる。WAVEをクリアすると1こもどる。WAVE30でクリア!</dd>
         <dt style="--g:#f2c10d">おでかけ</dt><dd>走るにゃんこにさわる/当てるとボーナス。WAVE10・20・30はボス</dd>
         <dt style="--g:var(--ink)">ボンパンチ</dt><dd>はね返しを4回ためると使える</dd>
       </dl>
@@ -187,6 +187,7 @@ button:focus-visible{outline:calc(var(--u)*3) solid var(--alien);outline-offset:
     <div id="ovHow" class="ov" hidden>
       <div class="card wob" style="width:88%;text-align:left">
         <h2 style="text-align:center">あそびかた</h2>
+        <p class="tk" style="text-align:center;margin:0 0 6px">ここは おこボンの ひるねの ゆめの なか。ユーフォーから にゃんこを まもろう!</p>
         <ul class="how">
           <li><b style="--g:var(--green)">うごかす</b><span>画面を指でなぞる(PCはマウス・矢印キー)</span></li>
           <li><b style="--g:var(--green)">はね返す</b><span>にゃんこをねらうビームの前に立つと、緑の光で打ち返せる</span></li>
@@ -194,7 +195,7 @@ button:focus-visible{outline:calc(var(--u)*3) solid var(--alien);outline-offset:
           <li><b style="--g:var(--ink)">ボンパンチ</b><span>はね返しを4回ためて、ボタンをおす</span></li>
           <li><b style="--g:#ff3d8b">ハート</b><span>にゃんこがすいこまれると1こへる。WAVEをクリアすると1こもどる。WAVE30でクリア!(はじめの数は むずかしさで かわる)</span></li>
           <li><b style="--g:#f2c10d">おでかけ</b><span>走っていくにゃんこに ボンちゃんがさわる か、ゴムでぽんを当てるとボーナス。きんのにゃんこは ハート+1</span></li>
-          <li><b style="--g:#e5383b">ボス</b><span>WAVE10・20・30は 大きな宇宙人。たおすとハート+2</span></li>
+          <li><b style="--g:#e5383b">ボス</b><span>WAVE10・20・30は 大きなユーフォー。たおすとハート+2</span></li>
         </ul>
         <div style="text-align:center"><button id="btnHowBack" class="wob primary">もどる</button></div>
       </div>
@@ -233,6 +234,7 @@ button:focus-visible{outline:calc(var(--u)*3) solid var(--alien);outline-offset:
 
     <div id="ovOver" class="ov" hidden>
       <div class="card wob" style="width:76%;text-align:center">
+        <p class="tk" id="oLine" style="margin:0 0 6px"></p>
         <p class="kicker" id="oKick">にゃんこが全員さらわれた…</p>
         <h2>スコア <span id="oScore">0</span></h2>
         <p id="oInfo"></p>
@@ -247,7 +249,8 @@ button:focus-visible{outline:calc(var(--u)*3) solid var(--alien);outline-offset:
     </div>
     <div id="ovEnd" class="ov" hidden>
       <div class="card wob" style="width:80%;text-align:center">
-        <p class="kicker">宇宙人は みんな にげていった!</p>
+        <p class="tk" id="eLine" style="margin:0 0 6px"></p>
+        <p class="kicker">ユーフォーは みんな にげていった!</p>
         <h2>WAVE30 クリア!!</h2>
         <p>スコア <b id="eScore">0</b><br>ボンちゃんが にゃんこたちを まもりきった!</p>
         <div style="display:flex;gap:calc(var(--u)*12);justify-content:center;flex-wrap:wrap">
@@ -301,7 +304,7 @@ function fit() {
   f.style.setProperty('--u', s + 'px');
 }
 addEventListener('resize', fit); fit();
-try { document.fonts && document.fonts.load('24px Yomogi', 'BONchanとにゃんこUFOはね返しさらわれたたすけたボンパンチ!!WAVE宇宙人は逃げていったスコアいまだ0123456789×-ー…ニャーひゃっゴムでぽんハートたおせばたぶんたすかるクリア').catch(() => {}); } catch (e) {}
+try { document.fonts && document.fonts.load('24px Yomogi', 'BONchanとにゃんこUFOユーフォーはね返しさらわれたたすけたボンパンチ!!WAVE宇宙人は逃げていったスコアいまだ0123456789×-ー…ニャーひゃっゴムでぽんハートたおせばたぶんたすかるクリア').catch(() => {}); } catch (e) {}
 
 /* ---------- random + ink drawing helpers ---------- */
 function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -542,7 +545,7 @@ function drawUFO(c, u) {
   if (u.state !== 'idle') {
     c.beginPath(); poly(c, [[-38, -62], [38, -62], [38, -52], [-38, -52]], .5); paint(c, '#fff', 2);
     c.fillStyle = ALIEN; c.fillRect(-36, -60, 72 * clamp(u.hp / u.max, 0, 1), 6);
-    if (u.boss) txt(c, 'BOSS', 0, -74, 20, '#e5383b', 'center', false);
+    if (u.boss) txt(c, bossName(G.wave), 0, -74, 18, '#e5383b', 'center', false);
   }
   c.restore();
 }
@@ -737,13 +740,27 @@ let diffId = 'normal'; try { const v = localStorage.getItem('bon-ufo-diff'); if 
 const DF = () => DIFFS[diffId];
 const TRAITS = {
   red: { t: 'ボンパンチの いりょくが おおきい', punch: 1.6 }, blue: { t: 'ゴムでぽんの たまが おおきい', ball: 2 }, yellow: { t: 'おでかけにゃんこの てんが 2ばい', visPts: 2 },
-  green: { t: 'ハートが 1こ おおい', life: 1 }, purple: { t: '宇宙人のビームが おそい', bolt: .7 }, pink: { t: 'よこく線が ずっと きえない', teleAll: 1 },
-  rainbow: { t: 'はね返しで 宇宙人に 大ダメージ', rdmg: 2.5 }, olive: { t: 'ぜんぶの とくぎが ちょっとずつ', punch: 1.15, ball: 1.25, visPts: 1.25, bolt: .9, rdmg: 1.25, gauge: 28, cd: .62, hit: 1.1 }
+  green: { t: 'ハートが 1こ おおい', life: 1 }, purple: { t: 'ユーフォーのビームが おそい', bolt: .7 }, pink: { t: 'よこく線が ずっと きえない', teleAll: 1 },
+  rainbow: { t: 'はね返しで ユーフォーに 大ダメージ', rdmg: 2.5 }, olive: { t: 'ぜんぶの とくぎが ちょっとずつ', punch: 1.15, ball: 1.25, visPts: 1.25, bolt: .9, rdmg: 1.25, gauge: 28, cd: .62, hit: 1.1 }
 };
 const trait = () => TRAITS[bonColId] || TRAITS.olive;
 const slingCD = () => trait().cd || SLING.CD;
 const maxLives = () => DF().lives + (trait().life || 0);
 const isBoss = w => w > 0 && w % 10 === 0;
+const BOSSN = { 10: 'やきいもユーフォー', 20: 'ごまだんごユーフォー', 30: 'ボンだまユーフォー' };
+const bossName = w => BOSSN[w] || 'ボスユーフォー';
+const placeOf = w => w < 10 ? 'いろどり町の ひる' : w < 20 ? 'いろどり町の ゆうがた' : 'ほしみ台の よぞら';
+const LINES = {
+  red: ['アタシ、もう一回やるわよ！ くやしいじゃない！', 'やったわ！ にゃんこはアタシが守ったんだから！'],
+  blue: ['ひょえ…ごめんね。ボン、もういっかい がんばるよ…', 'ひょえ！？ ボン、やれたよ…！ ほっとしたボン…'],
+  yellow: ['あちゃー！ でも わたし、すぐ立ちなおるよ！ もう一回やろっ！', 'やったー！ にゃんこたち、ぜーんぶ守ったよ！'],
+  green: ['あわわ〜… おなかすいたら、ちょっと休もうね〜', 'もぐもぐ〜 おいわいごはん、作るよ〜'],
+  purple: ['……ふぁ。だいじょうぶ、ちょっと休んで、またやろうね……', '……やったね。安心したら、ねむくなってきた……'],
+  pink: ['あの……もう一回だけ、がんばっても いいですか……', 'あ、ありがとうございます……うれしい、です……'],
+  rainbow: ['うむ、敗北もまた記録である。次こそは勝つぞ', 'うむ、見事であった！ 我輩、大満足である！'],
+  olive: ['だいじょうぶ、もういちど やってみましょう。', 'おつかれさまでした。にゃんこたちは みんな無事です。']
+};
+const bonLine = k => { const nm = BONCOLS.find(x => x[0] === bonColId)[1]; return nm + '「' + (LINES[bonColId] || LINES.olive)[k] + '」'; };
 const VKINDS = { run: { sp: 330, s: 1, pts: 150, type: 'tora', nm: 'はしるにゃんこ' }, fat: { sp: 95, s: 1.5, pts: 80, type: 'white', nm: 'ふとったにゃんこ' }, gold: { sp: 430, s: 1.15, pts: 400, type: 'gold', nm: 'きんのにゃんこ' } };
 function spawnVisitor() {
   if (G.wave < 2) return;
@@ -797,12 +814,12 @@ function rescue(cat, byPunch) {
 /* ---------- UFOs ---------- */
 function newUFO(i, n, boss) {
   const hpBase = boss ? Math.round(((55 + 22 * G.wave) * 1.8 + 250) * DF().hp) : Math.round((55 + 22 * G.wave) * (n > 1 ? .75 : 1) * DF().hp);
-  return { id: i, boss: !!boss, x: W * (i + 1) / (n + 1), y: -90, ty: boss ? 205 : 140 + (i % 2) * 36 + (n === 1 ? 10 : 0), by: 0, s: boss ? 1.6 : n > 1 ? .82 : 1, hp: hpBase, max: hpBase, state: 'enter', t: 0, phase: Math.random() * 6, fireIn: 3.5 + i * 1.0, vol: [], queue: [], flash: 0, hurt: 0, loot: [], dead: false, dir: Math.random() < .5 ? -1 : 1, sp: (50 + 7 * G.wave + (n > 1 ? 8 : 0)) * (boss ? .75 : 1), dur: 1 };
+  return { id: i, boss: !!boss, x: W * (i + 1) / (n + 1), y: -90, ty: boss ? 235 : 140 + (i % 2) * 36 + (n === 1 ? 10 : 0), by: 0, s: boss ? 1.6 : n > 1 ? .82 : 1, hp: hpBase, max: hpBase, state: 'enter', t: 0, phase: Math.random() * 6, fireIn: 3.5 + i * 1.0, vol: [], queue: [], flash: 0, hurt: 0, loot: [], dead: false, dir: Math.random() < .5 ? -1 : 1, sp: (50 + 7 * G.wave + (n > 1 ? 8 : 0)) * (boss ? .75 : 1), dur: 1 };
 }
 function startWave(w) {
   G.wave = w; const boss = isBoss(w), n = boss ? 1 : w < 4 ? 1 : w < 8 ? 2 : 3;
   G.ufos = []; for (let i = 0; i < n; i++) G.ufos.push(newUFO(i, n, boss)); G.vis = []; G.visT = rnd(8, 14);
-  G.bolts = []; G.paws = []; G.state = 'play'; G.bannerT = 2.2; G.banner = boss ? 'BOSS WAVE ' + w : 'WAVE ' + w; G.sub = ''; SFX.ufoIn(); SFX.waveStart(); if (boss) SFX.boss();
+  G.bolts = []; G.paws = []; G.state = 'play'; G.bannerT = 2.2; G.banner = boss ? 'BOSS WAVE ' + w : 'WAVE ' + w; G.sub = boss ? bossName(w) : placeOf(w); SFX.ufoIn(); SFX.waveStart(); if (boss) SFX.boss();
 }
 function pathPt(p0, p1, type, amp, t) {
   const dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
@@ -868,12 +885,12 @@ function killUFO(u) {
     }
   }
   if (lost) pop(x, y - 110, 'にゃんこ' + lost + 'ひき つれていかれた…', INK, 22, 2.4);
-  G.score += 500 * G.wave; pop(x, y - 70, '宇宙人撃退! +' + 500 * G.wave, ALIEN, 30, 1.6);
-  if (u.boss) { G.score += 2000; pop(x, y - 110, 'ボス撃破! +2000', '#e5383b', 34, 2); fireworks(6); }
+  G.score += 500 * G.wave; pop(x, y - 70, 'ユーフォー撃退! +' + 500 * G.wave, ALIEN, 30, 1.6);
+  if (u.boss) { G.score += 2000; pop(x, y - 110, bossName(G.wave) + ' 撃破! +2000', '#e5383b', 28, 2); fireworks(6); }
   if (G.ufos.every(v => v.dead)) {
     G.state = 'clear'; G.clearT = 0; G.bolts.forEach(b => { b.dead = true; });
     const alive = groundCats().length + G.cats.filter(c => c.state === 'orb').length; G.bonus = 100 * alive; G.score += G.bonus; const healed = G.lives < G.maxLives; G.lives = Math.min(G.maxLives, G.lives + (u.boss ? 2 : 1));
-    writeSave(); G.banner = '宇宙人は逃げていった!'; G.sub = 'にゃんこボーナス +' + G.bonus + (healed ? (u.boss ? ' ・ ハート +2' : ' ・ ハート +1') : ''); G.bannerT = 2.6; setTimeout(() => SFX.clear(), 500);
+    writeSave(); G.banner = 'ユーフォーは逃げていった!'; G.sub = 'にゃんこボーナス +' + G.bonus + (healed ? (u.boss ? ' ・ ハート +2' : ' ・ ハート +1') : ''); G.bannerT = 2.6; setTimeout(() => SFX.clear(), 500);
   }
 }
 
@@ -1197,14 +1214,14 @@ function gameOver() {
   G.state = 'over'; SFX.over(); clearSave(); G.shake = 12; $('c').classList.add('dim');
   const rk = recordRun(), isBest = recordRun.isBest;
   $('oKick').textContent = G.lives <= 0 ? 'ハートが なくなった…' : 'にゃんこが 全員さらわれた…';
-  $('oScore').textContent = G.score; setBest();
+  $('oScore').textContent = G.score; $('oLine').textContent = bonLine(0); setBest();
   $('oInfo').textContent = DF().n + ' ・ WAVE ' + G.wave + ' まで ・ ハイスコア ' + G.best + (isBest ? '（更新!）' : '');
   const nm = playerName(); $('nameIn').value = nm === 'モブボン' ? '' : nm;
   $('nmLab').textContent = rk ? 'ランキング ' + rk + '位!' : ''; $('nmRow').hidden = !rk;
   $('ovOver').hidden = false; if (!rk) $('btnRetry').focus({ preventScroll: true });
 }
 function showEnd() {
-  G.state = 'win'; G.won = true; $('eScore').textContent = G.score; $('ovEnd').hidden = false; SFX.fanfare(); fireworks(8);
+  G.state = 'win'; G.won = true; $('eScore').textContent = G.score; $('eLine').textContent = bonLine(1); $('ovEnd').hidden = false; SFX.fanfare(); fireworks(8);
 }
 function setPause(p) {
   if (p && G.state === 'play') { G.state = 'pause'; SFX.pause(); $('ovPause').hidden = false; BGM.pause(); $('btnPause').setAttribute('aria-pressed', 'true'); }
