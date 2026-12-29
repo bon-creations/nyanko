@@ -103,6 +103,22 @@ button:focus-visible{outline:calc(var(--u)*3) solid var(--alien);outline-offset:
 .credit span:nth-child(odd){border-bottom:calc(var(--u)*3) solid var(--g,var(--ink));justify-self:start}
 .credit span:nth-child(even){font-size:calc(var(--u)*24)}
 #ovRank{z-index:5}
+#ovSet,#ovRec,#ovPrac,#ovHow{z-index:4}
+.menu{gap:calc(var(--u)*8)!important;width:70%!important}.menu .r3{gap:calc(var(--u)*6)}.menu .r3 button{font-size:calc(var(--u)*15)!important;padding:calc(var(--u)*5) 0!important;white-space:nowrap}
+.seg{flex-wrap:nowrap!important}.srow .seg button{font-size:calc(var(--u)*14);padding:calc(var(--u)*3) calc(var(--u)*7)}.srow{font-size:calc(var(--u)*15)}.srow small{font-size:calc(var(--u)*11)}.menu button{font-size:calc(var(--u)*21)!important;padding:calc(var(--u)*4) 0!important}
+.seg{display:flex;gap:calc(var(--u)*6);flex-wrap:wrap}
+.seg button,.mini{padding:calc(var(--u)*3) calc(var(--u)*10);border-radius:calc(var(--u)*8);border:calc(var(--u)*2) solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-size:calc(var(--u)*16);cursor:pointer;box-shadow:none}
+.seg button[aria-pressed="true"]{background:#fff6c9;outline:calc(var(--u)*3) solid var(--ink);outline-offset:calc(var(--u)*1)}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*10);margin:calc(var(--u)*7) 0;font-size:calc(var(--u)*17)}
+.srow input[type=range]{width:46%}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*6);margin:calc(var(--u)*6) 0;font-size:calc(var(--u)*14);line-height:1.3}
+.bdg{border:calc(var(--u)*2) dashed var(--ink);border-radius:calc(var(--u)*8);padding:calc(var(--u)*4) calc(var(--u)*6);opacity:.4}
+.bdg.on{opacity:1;background:#fff6c9;border-style:solid}
+#recCode{width:100%;box-sizing:border-box;height:calc(var(--u)*60);font-size:calc(var(--u)*12);margin-top:calc(var(--u)*6)}
+#toast{position:absolute;left:50%;top:calc(var(--u)*86);transform:translateX(-50%);z-index:6;background:#fff6c9;border:calc(var(--u)*3) solid var(--ink);border-radius:calc(var(--u)*12);padding:calc(var(--u)*6) calc(var(--u)*14);font-size:calc(var(--u)*18);pointer-events:none;white-space:nowrap}
+#btnRescue{width:calc(var(--u)*118*var(--padk,1))!important;height:calc(var(--u)*118*var(--padk,1))!important}
+#stage.padR #btnRescue{left:auto;right:calc(var(--u)*12)}
+#stage.padR #btnPunch{right:auto;left:calc(var(--u)*12)}
 .diff{position:absolute;left:50%;top:43.8%;transform:translateX(-50%);width:92%;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*6);font-size:calc(var(--u)*15);z-index:1}
 .diff button{padding:calc(var(--u)*3) calc(var(--u)*9);border-radius:calc(var(--u)*8);border:calc(var(--u)*2) solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-size:calc(var(--u)*15);cursor:pointer;box-shadow:none}
 .diff button[aria-pressed="true"]{background:#fff6c9;outline:calc(var(--u)*3) solid var(--ink);outline-offset:calc(var(--u)*1)}
@@ -171,14 +187,14 @@ button:focus-visible{outline:calc(var(--u)*3) solid var(--alien);outline-offset:
         <b>お知らせ</b>
         <span>制作 2026年10月20日</span>
         <span>公開 2026年10月29日</span>
-        <span>更新 2026年12月23日</span>
+        <span>更新 2026年12月29日</span>
         <span>ハイスコア <span id="bestT">0</span></span>
       </div>
       <div class="diff"><span>むずかしさ</span><span id="diffBtns" style="display:contents"></span></div>
       <div class="menu">
         <div class="row2"><button id="btnStart" class="wob primary">はじめから</button><button id="btnCont" class="wob plain" hidden>つづきから</button></div>
-        <div class="row2"><button id="btnRank" class="wob plain">ランキング</button><button id="btnHow" class="wob plain">あそびかた</button></div>
-        <button id="btnCredits" class="wob plain">つくったひと</button>
+        <div class="row2 r3"><button id="btnRank" class="wob plain">ランキング</button><button id="btnRec" class="wob plain">きろく</button><button id="btnHow" class="wob plain">あそびかた</button></div>
+        <div class="row2 r3"><button id="btnPrac" class="wob plain">れんしゅう</button><button id="btnSet" class="wob plain">せってい</button><button id="btnCredits" class="wob plain">つくった人</button></div>
       </div>
       <p class="hint">マウス・ドラッグ・矢印キーで動かして、ビームをはね返そう</p>
       <div class="colors"><span>ボンを えらぶ</span><div class="sw" id="swatches"></div><p class="tk" id="bonTk"></p></div>
@@ -222,11 +238,45 @@ button:focus-visible{outline:calc(var(--u)*3) solid var(--alien);outline-offset:
       </div>
     </div>
 
+    <div id="ovSet" class="ov" hidden>
+      <div class="card wob" style="width:86%;text-align:left">
+        <h2 style="text-align:center">せってい</h2>
+        <div class="srow"><span>BGM おんりょう</span><input id="setBgm" type="range" min="0" max="100" step="5"></div>
+        <div class="srow"><span>こうかおん おんりょう</span><input id="setSe" type="range" min="0" max="100" step="5"></div>
+        <div class="srow"><span>ゴムでぽんの 大きさ</span><div class="seg" data-k="pad"><button data-v="s">ちいさい</button><button data-v="m">ふつう</button><button data-v="l">おおきい</button></div></div>
+        <div class="srow"><span>ゴムでぽんの いち</span><div class="seg" data-k="side"><button data-v="l">ひだり</button><button data-v="r">みぎ</button></div></div>
+        <div class="srow"><span>画面の ゆれ</span><div class="seg" data-k="shake"><button data-v="1">あり</button><button data-v="0">なし</button></div></div>
+        <div class="srow"><span>おたすけ<br><small>はね返し・ゴムでぽんが 当たりやすい</small></span><div class="seg" data-k="assist"><button data-v="0">なし</button><button data-v="1">あり</button></div></div>
+        <div style="text-align:center"><button id="btnSetBack" class="wob primary">もどる</button></div>
+      </div>
+    </div>
+    <div id="ovPrac" class="ov" hidden>
+      <div class="card wob" style="width:80%;text-align:center">
+        <h2>れんしゅう</h2>
+        <p style="margin:0 0 8px">すきな WAVEから はじめられるよ。<br>ランキングや きろくには のらないよ。</p>
+        <div class="seg" id="pracBtns" style="justify-content:center"></div>
+        <div style="margin-top:12px"><button id="btnPracBack" class="wob primary" style="background:var(--paper);color:var(--ink)">もどる</button></div>
+      </div>
+    </div>
+    <div id="ovRec" class="ov" hidden>
+      <div class="card wob" style="width:88%;text-align:left">
+        <h2 style="text-align:center">きろく・バッジ</h2>
+        <p id="recStats" style="margin:0;font-size:calc(var(--u)*16)"></p>
+        <div class="badges" id="badgeBox"></div>
+        <div class="seg" style="justify-content:center"><button id="btnExp" class="mini">ひきつぎコードを だす</button><button id="btnImp" class="mini">コードを いれる</button><button id="btnWipe" class="mini">きろくを けす</button></div>
+        <textarea id="recCode" hidden placeholder="ここにコードを はりつけて「コードを いれる」をおす"></textarea>
+        <p id="recMsg" style="margin:6px 0 0;text-align:center;font-size:calc(var(--u)*15)"></p>
+        <div style="text-align:center;margin-top:8px"><button id="btnRecBack" class="wob primary">もどる</button></div>
+      </div>
+    </div>
+    <div id="toast" hidden></div>
     <div id="ovPause" class="ov" hidden>
       <div class="card wob" style="width:62%;text-align:center">
         <h2>ポーズ中</h2>
         <div style="display:flex;gap:calc(var(--u)*12);justify-content:center;flex-wrap:wrap">
           <button id="btnResume" class="wob primary">つづける</button>
+          <button id="btnPHow" class="wob primary" style="background:var(--paper);color:var(--ink)">あそびかた</button>
+          <button id="btnPSet" class="wob primary" style="background:var(--paper);color:var(--ink)">せってい</button>
           <button id="btnTitle" class="wob primary" style="background:var(--paper);color:var(--ink)">タイトルへ</button>
         </div>
       </div>
@@ -586,7 +636,7 @@ function drawPaw(c, p) {
 
 const BON_YMIN = 470, BON_YMAX = 860;
 function bonK(y) { return .34 + .08 * clamp((y - BON_YMIN) / (BON_YMAX - BON_YMIN), 0, 1); }
-function bonCircle() { const k = bonK(bon.y); return { x: bon.x, y: bon.y - 75 * k, r: (105 * k + 10) * (trait().refl || 1), k }; }
+function bonCircle() { const k = bonK(bon.y); return { x: bon.x, y: bon.y - 75 * k, r: (105 * k + 10) * (trait().refl || 1) * (SET.assist ? 1.2 : 1), k }; }
 
 function drawBon(c) {
   const k = bonK(bon.y), bc = bonCircle();
@@ -628,6 +678,22 @@ try { G.best = +localStorage.getItem('bon-ufo-best') || 0; } catch (e) {}
 
 /* ---------- audio ---------- */
 let AC = null, bgmOn = true, seOn = true;
+const SET = Object.assign({ bgm: 100, se: 100, pad: 'm', side: 'l', shake: 1, assist: 0 }, (() => { try { return JSON.parse(localStorage.getItem('bon-ufo-set') || '{}') || {}; } catch (e) { return {}; } })());
+const SEV = () => SET.se / 100, BGV = () => SET.bgm / 100;
+const saveSet = () => { try { localStorage.setItem('bon-ufo-set', JSON.stringify(SET)); } catch (e) {} };
+const STATS = Object.assign({ plays: 0, clears: 0, bestWave: 0, bosses: [], golds: 0, bons: [], badges: [] }, (() => { try { return JSON.parse(localStorage.getItem('bon-ufo-stats') || '{}') || {}; } catch (e) { return {}; } })());
+const saveStats = () => { try { localStorage.setItem('bon-ufo-stats', JSON.stringify(STATS)); } catch (e) {} };
+const BADGES = [['clear', 'はじめての クリア', 'WAVE30を クリア'], ['boss10', 'やきいも たいじ', 'WAVE10の ボス'], ['boss20', 'ごまだんご たいじ', 'WAVE20の ボス'], ['boss30', 'ボンだま たいじ', 'WAVE30の ボス'],
+  ['gold', 'きんの にゃんこ', 'きんのにゃんこに さわった'], ['punch', 'ボンパンチ!!', 'はじめて ボンパンチ'], ['combo10', 'はね返し ×10', 'コンボ10'], ['score20k', '2まん てん', 'スコア 20000'],
+  ['allbon', '8にん ぜんいん', '8人のボンで クリア'], ['hard', 'むずかしいで クリア', 'むずかしいで WAVE30']];
+function award(id) {
+  if (G.practice || STATS.badges.includes(id)) return; STATS.badges.push(id); saveStats();
+  const b = BADGES.find(x => x[0] === id); if (!b) return; const t = $('toast'); t.textContent = '🏅 バッジ ゲット! ' + b[1]; t.hidden = false; clearTimeout(award.t); award.t = setTimeout(() => { t.hidden = true; }, 2800);
+}
+function applySet() {
+  $('stage').classList.toggle('padR', SET.side === 'r'); $('btnRescue').style.setProperty('--padk', { s: .8, m: 1, l: 1.25 }[SET.pad] || 1);
+  if (BGM.g) BGM.g.gain.value = .3 * BGV();
+}
 const BGM = {
   buf: null, src: null, t0: 0, off: 0, playing: false, want: false, loading: null,
   load() {
@@ -640,7 +706,7 @@ const BGM = {
     const a = ac(); if (!a || this.playing) return; this.want = true; await this.load();
     if (!this.buf || !this.want || this.playing) return;
     const s = a.createBufferSource(); s.buffer = this.buf; s.loop = true;
-    const g = a.createGain(); g.gain.value = .3; s.connect(g); g.connect(a.destination);
+    const g = a.createGain(); g.gain.value = .3 * BGV(); this.g = g; s.connect(g); g.connect(a.destination);
     s.start(0, this.off % this.buf.duration); this.t0 = a.currentTime - this.off; this.src = s; this.playing = true;
   },
   pause() { this.want = false; if (!this.playing) return; this.off = this.time(); try { this.src.stop(); } catch (e) {} this.src = null; this.playing = false; },
@@ -651,7 +717,7 @@ function tone(type, f0, f1, dur, vol = .12, delay = 0) {
   const a = seOn && ac(); if (!a) return; const t0 = a.currentTime + delay;
   const o = a.createOscillator(), g = a.createGain(); o.type = type;
   o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + dur);
-  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .012); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(Math.max(.0002, vol * SEV()), t0 + .012); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
   o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + dur + .03);
 }
 function noise(dur, vol = .1, delay = 0, hp = 800) {
@@ -659,14 +725,14 @@ function noise(dur, vol = .1, delay = 0, hp = 800) {
   const n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
   for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
   const s = a.createBufferSource(); s.buffer = buf; const f = a.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp;
-  const g = a.createGain(); g.gain.value = vol; s.connect(f); f.connect(g); g.connect(a.destination); s.start(t0);
+  const g = a.createGain(); g.gain.value = vol * SEV(); s.connect(f); f.connect(g); g.connect(a.destination); s.start(t0);
 }
 function meow(f = 620, dur = .34, vol = .07, delay = 0) {
   const a = seOn && ac(); if (!a) return; const t0 = a.currentTime + delay;
   const o = a.createOscillator(), fl = a.createBiquadFilter(), g = a.createGain(); o.type = 'sawtooth';
   o.frequency.setValueAtTime(f, t0); o.frequency.linearRampToValueAtTime(f * 1.55, t0 + dur * .35); o.frequency.linearRampToValueAtTime(f * .8, t0 + dur);
   fl.type = 'bandpass'; fl.Q.value = 3; fl.frequency.setValueAtTime(700, t0); fl.frequency.linearRampToValueAtTime(1800, t0 + dur * .4); fl.frequency.linearRampToValueAtTime(900, t0 + dur);
-  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .04); g.gain.linearRampToValueAtTime(0, t0 + dur);
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol * SEV(), t0 + .04); g.gain.linearRampToValueAtTime(0, t0 + dur);
   o.connect(fl); fl.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + dur + .03);
 }
 let lastLand = 0;
@@ -771,6 +837,7 @@ function collectVisitor(v) {
   const k = VKINDS[v.kind], gold = v.kind === 'gold'; v.dead = true; G.score += Math.round(k.pts * (trait().visPts || 1));
   burst(v.x, v.y - 20, gold ? ['#ffd84d', '#fff', '#ff3d8b'] : [GREEN, '#fff'], 16, 260); ring(v.x, v.y - 20, gold ? '#ffd84d' : GREEN, 10, 70, .45);
   pop(v.x, v.y - 70, k.nm + ' +' + Math.round(k.pts * (trait().visPts || 1)), gold ? '#d99a00' : GREEN, 24, 1.4);
+  if (gold && !G.practice) { STATS.golds++; saveStats(); award('gold'); }
   if (gold && G.lives < G.maxLives) { G.lives++; pop(v.x, v.y - 100, 'ハート +1', '#ff3d8b', 26, 1.4); }
   SFX.rescue(); SFX.happyMeow();
 }
@@ -886,7 +953,7 @@ function killUFO(u) {
   }
   if (lost) pop(x, y - 110, 'にゃんこ' + lost + 'ひき つれていかれた…', INK, 22, 2.4);
   G.score += 500 * G.wave; pop(x, y - 70, 'ユーフォー撃退! +' + 500 * G.wave, ALIEN, 30, 1.6);
-  if (u.boss) { G.score += 2000; pop(x, y - 110, bossName(G.wave) + ' 撃破! +2000', '#e5383b', 28, 2); fireworks(6); }
+  if (u.boss) { if (!G.practice) { if (!STATS.bosses.includes(G.wave)) { STATS.bosses.push(G.wave); saveStats(); } award('boss' + G.wave); } G.score += 2000; pop(x, y - 110, bossName(G.wave) + ' 撃破! +2000', '#e5383b', 28, 2); fireworks(6); }
   if (G.ufos.every(v => v.dead)) {
     G.state = 'clear'; G.clearT = 0; G.bolts.forEach(b => { b.dead = true; });
     const alive = groundCats().length + G.cats.filter(c => c.state === 'orb').length; G.bonus = 100 * alive; G.score += G.bonus; const healed = G.lives < G.maxLives; G.lives = Math.min(G.maxLives, G.lives + (u.boss ? 2 : 1));
@@ -897,7 +964,7 @@ function killUFO(u) {
 /* ---------- player actions ---------- */
 function reflect(b) {
   b.friendly = true; b.col = GREEN; if (b.cat) b.cat.tg = false;
-  G.combo++; const mult = Math.min(G.combo, 8); G.score += 100 * mult;
+  G.combo++; if (G.combo >= 10) award('combo10'); const mult = Math.min(G.combo, 8); G.score += 100 * mult;
   b.dmg = Math.round((18 + Math.min(G.combo, 5) * 3) * (trait().rdmg || 1)); b.target = b.from && !b.from.dead ? b.from : null;
   const wasReady = G.gauge >= 100; G.gauge = Math.min(100, G.gauge + (trait().gauge || 25)); bon.swing = .3; if (!wasReady && G.gauge >= 100) setTimeout(() => SFX.ready(), 180);
   const bc = bonCircle(); ring(bc.x, bc.y, GREEN, bc.r * .6, bc.r * 2, .4); burst(bc.x, bc.y - 10, [GREEN, '#fff'], 12, 280);
@@ -905,7 +972,7 @@ function reflect(b) {
 }
 function doPunch() {
   if (G.state !== 'play' || G.gauge < 100) return;
-  G.gauge = 0; G.flash = .45; G.shake = 8; SFX.punch();
+  G.gauge = 0; G.flash = .45; G.shake = 8; SFX.punch(); award('punch');
   pop(W / 2, 360, 'ボンパンチ!!', INK, 64, 1.2);
   groundCats().slice(0, 4).forEach((_, i) => meow(520 + i * 110, .26, .16, .12 + i * .09));
   const cats = groundCats(); let i = 0;
@@ -942,10 +1009,10 @@ function update(dt) {
   G.cd = Math.max(0, G.cd - dt); G.heartFlash = Math.max(0, G.heartFlash - dt);
   for (const sh of G.shots) {
     sh.t += dt; sh.vy += SLING.G * dt;
-    if (sh.t > .05) { let tg = null, td = 150; for (const c of G.cats) if (c.state === 'orb') { const d = Math.hypot(c.x - sh.x, c.y - sh.y); if (d < td) { td = d; tg = c; } }
+    if (sh.t > .05) { let tg = null, td = SET.assist ? 230 : 150; for (const c of G.cats) if (c.state === 'orb') { const d = Math.hypot(c.x - sh.x, c.y - sh.y); if (d < td) { td = d; tg = c; } }
       if (tg) { const sp = Math.max(500, Math.hypot(sh.vx, sh.vy)), k = Math.min(1, dt * 8); sh.vx += ((tg.x - sh.x) / td * sp - sh.vx) * k; sh.vy += ((tg.y - sh.y) / td * sp - sh.vy) * k; } }
     sh.x += sh.vx * dt; sh.y += sh.vy * dt;
-    for (const c of G.cats) if (c.state === 'orb' && Math.hypot(c.x - sh.x, c.y - sh.y) < 64 * (trait().hit || 1) + SLING.R * (trait().ball || 1) + ((trait().ball || 1) > 1 ? 10 : 0)) { rescue(c, false); G.score += 30; pop(c.x, c.y - 66, 'ナイスショット!', '#ff3d8b', 26, 1.1); sh.dead = true; break; }
+    for (const c of G.cats) if (c.state === 'orb' && Math.hypot(c.x - sh.x, c.y - sh.y) < 64 * (trait().hit || 1) * (SET.assist ? 1.3 : 1) + SLING.R * (trait().ball || 1) + ((trait().ball || 1) > 1 ? 10 : 0)) { rescue(c, false); G.score += 30; pop(c.x, c.y - 66, 'ナイスショット!', '#ff3d8b', 26, 1.1); sh.dead = true; break; }
     if (sh.y > H + 40 || sh.x < -40 || sh.x > W + 40 || sh.y < -90 || sh.t > 3.5) sh.dead = true;
   }
   G.shots = G.shots.filter(sh => !sh.dead);
@@ -1050,7 +1117,7 @@ function draw() {
   const c = ctx; c.setTransform(RES, 0, 0, RES, 0, 0);
   const sc = SCENES[G.boil % 2];
   c.save();
-  if (G.shake > 0) c.translate(rr2(G.shake), rr2(G.shake));
+  if (G.shake > 0 && SET.shake) c.translate(rr2(G.shake), rr2(G.shake));
   c.drawImage(sc.back, 0, 0, W, H);
 
   // cats
@@ -1159,7 +1226,7 @@ function loadRank() { try { const v = JSON.parse(localStorage.getItem(RANK_KEY) 
 function playerName() { try { return (localStorage.getItem(NAME_KEY) || '').trim() || 'モブボン'; } catch (e) { return 'モブボン'; } }
 function addRank(score, wave) {
   if (score <= 0) return 0;
-  const d = new Date(), e = { s: score, w: wave, n: playerName(), d: (d.getMonth() + 1) + '/' + d.getDate(), m: diffId, id: Date.now() };
+  const d = new Date(), e = { s: score, w: wave, n: playerName(), d: (d.getMonth() + 1) + '/' + d.getDate(), m: diffId, a: SET.assist ? 1 : 0, id: Date.now() };
   const list = loadRank(); list.push(e); list.sort((a, b) => b.s - a.s || a.id - b.id);
   const top = list.slice(0, 10); try { localStorage.setItem(RANK_KEY, JSON.stringify(top)); } catch (er) {}
   const i = top.findIndex(x => x.id === e.id); return i < 0 ? 0 : i + 1;
@@ -1169,7 +1236,7 @@ function showRank(mark) {
   if (!list.length) { const d = document.createElement('span'); d.className = 'none'; d.textContent = 'まだ だれも いないよ'; box.appendChild(d); }
   list.forEach((e, i) => {
     const cls = e.id === mark ? 'me' : '';
-    [ (i + 1) + '位', e.n + '  (' + e.d + ')' + (e.m && e.m !== 'normal' && DIFFS[e.m] ? ' ' + DIFFS[e.m].n : ''), e.s + '  W' + e.w ].forEach((t, k) => { const sp = document.createElement('span'); sp.textContent = t; if (cls) sp.className = cls; if (k === 2) sp.style.textAlign = 'right'; box.appendChild(sp); });
+    [ (i + 1) + '位', e.n + '  (' + e.d + ')' + (e.m && e.m !== 'normal' && DIFFS[e.m] ? ' ' + DIFFS[e.m].n : '') + (e.a ? ' おたすけ' : ''), e.s + '  W' + e.w ].forEach((t, k) => { const sp = document.createElement('span'); sp.textContent = t; if (cls) sp.className = cls; if (k === 2) sp.style.textAlign = 'right'; box.appendChild(sp); });
   });
   $('ovRank').hidden = false;
 }
@@ -1189,19 +1256,20 @@ function setupTitle() {
 }
 const SAVE_KEY = 'bon-ufo-save';
 function loadSave() { try { const v = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); return v && v.wave > 1 ? v : null; } catch (e) { return null; } }
-function writeSave() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ wave: G.wave + 1, score: G.score, gauge: G.gauge, lives: G.lives, diff: diffId, cats: G.cats.filter(c => c.state !== 'lost' && c.state !== 'gone').map(c => c.type) })); } catch (e) {} }
+function writeSave() { if (G.practice) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify({ wave: G.wave + 1, score: G.score, gauge: G.gauge, lives: G.lives, diff: diffId, cats: G.cats.filter(c => c.state !== 'lost' && c.state !== 'gone').map(c => c.type) })); } catch (e) {} }
 function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
 function showTitle() {
-  setupTitle();
-  for (const id of ['ovPause', 'ovOver', 'ovCredits', 'ovRank', 'ovEnd', 'ovHow']) $(id).hidden = true;
+  G.practice = false; setupTitle();
+  for (const id of ['ovPause', 'ovSet', 'ovRec', 'ovPrac', 'ovOver', 'ovCredits', 'ovRank', 'ovEnd', 'ovHow']) $(id).hidden = true;
   $('btnCont').hidden = !loadSave(); $('ovStart').hidden = false;
   $('btnPause').setAttribute('aria-pressed', 'false'); $('btnPause').hidden = true; $('btnPunch').disabled = true; $('btnRescue').disabled = true; G.rs = null; G.shots = []; G.cd = 0; setBest();
 }
-function startGame(cont) {
-  const sv = cont ? loadSave() : null; if (!cont) clearSave();
+function startGame(cont, w0, prac) {
+  G.practice = !!prac; G.pw = w0 || 1; if (!prac) { STATS.plays++; saveStats(); }
+  const sv = cont ? loadSave() : null; if (!cont && !prac) clearSave();
   if (sv && sv.diff && DIFFS[sv.diff]) diffId = sv.diff; $('c').classList.remove('dim'); G.vis = [];
   ac(); SFX.start(); G.rs = null; G.shots = []; G.cd = 0; initCats(sv && sv.cats && sv.cats.length ? sv.cats : undefined); G.score = sv ? sv.score : 0; G.gauge = sv ? Math.min(100, sv.gauge || 0) : 0; G.maxLives = maxLives(); G.lives = sv ? Math.max(1, Math.min(G.maxLives, sv.lives || G.maxLives)) : G.maxLives; G.heartFlash = 0; G.won = !!(sv && sv.wave > 30); G.combo = 0; G.hopT = 5; G.parts = []; G.escapes = [];
-  bon.x = bon.tx = 270; bon.y = bon.ty = 800; startWave(sv ? sv.wave : 1);
+  bon.x = bon.tx = 270; bon.y = bon.ty = 800; startWave(sv ? sv.wave : (w0 || 1)); if (prac) G.sub = 'れんしゅう ・ ' + G.sub;
   $('ovStart').hidden = true; $('ovOver').hidden = true; $('ovEnd').hidden = true; $('ovHow').hidden = true; $('ovPause').hidden = true; $('ovCredits').hidden = true; $('ovRank').hidden = true; $('btnPause').hidden = false;
   if (bgmOn) BGM.play();
 }
@@ -1212,15 +1280,16 @@ function recordRun() {
 }
 function gameOver() {
   G.state = 'over'; SFX.over(); clearSave(); G.shake = 12; $('c').classList.add('dim');
-  const rk = recordRun(), isBest = recordRun.isBest;
+  const rk = G.practice ? 0 : recordRun(), isBest = G.practice ? false : recordRun.isBest; if (!G.practice && G.wave > STATS.bestWave) { STATS.bestWave = G.wave; saveStats(); } if (G.score >= 20000) award('score20k');
   $('oKick').textContent = G.lives <= 0 ? 'ハートが なくなった…' : 'にゃんこが 全員さらわれた…';
   $('oScore').textContent = G.score; $('oLine').textContent = bonLine(0); setBest();
-  $('oInfo').textContent = DF().n + ' ・ WAVE ' + G.wave + ' まで ・ ハイスコア ' + G.best + (isBest ? '（更新!）' : '');
+  $('oInfo').textContent = (G.practice ? 'れんしゅう ・ ' : '') + DF().n + ' ・ WAVE ' + G.wave + ' まで ・ ハイスコア ' + G.best + (isBest ? '（更新!）' : '');
   const nm = playerName(); $('nameIn').value = nm === 'モブボン' ? '' : nm;
   $('nmLab').textContent = rk ? 'ランキング ' + rk + '位!' : ''; $('nmRow').hidden = !rk;
   $('ovOver').hidden = false; if (!rk) $('btnRetry').focus({ preventScroll: true });
 }
 function showEnd() {
+  if (!G.practice) { STATS.clears++; if (!STATS.bons.includes(bonColId)) STATS.bons.push(bonColId); if (G.wave > STATS.bestWave) STATS.bestWave = G.wave; saveStats(); award('clear'); if (STATS.bons.length >= 8) award('allbon'); if (diffId === 'hard') award('hard'); if (G.score >= 20000) award('score20k'); }
   G.state = 'win'; G.won = true; $('eScore').textContent = G.score; $('eLine').textContent = bonLine(1); $('ovEnd').hidden = false; SFX.fanfare(); fireworks(8);
 }
 function setPause(p) {
@@ -1229,7 +1298,7 @@ function setPause(p) {
 }
 $('btnStart').addEventListener('click', () => startGame(false));
 $('btnCont').addEventListener('click', () => startGame(true));
-$('btnRetry').addEventListener('click', () => startGame(false));
+$('btnRetry').addEventListener('click', () => startGame(false, G.practice ? G.pw : 1, G.practice));
 (function () {
   const box = $('swatches');
   const paint = b => { const id = b.dataset.id; b.firstChild.style.background = id === 'rainbow' ? 'conic-gradient(#e5383b,#f2c10d,#1fae55,#2f6fe4,#8e4ec6,#ff6fa8,#e5383b)' : BONCOLS.find(x => x[0] === id)[2]; };
@@ -1242,6 +1311,40 @@ $('btnRetry').addEventListener('click', () => startGame(false));
   markD();
 })();
 $('btnHow').addEventListener('click', () => { $('ovHow').hidden = false; });
+$('btnPHow').addEventListener('click', () => { $('ovHow').hidden = false; });
+$('btnPSet').addEventListener('click', () => { refreshSet(); $('ovSet').hidden = false; });
+$('btnSet').addEventListener('click', () => { refreshSet(); $('ovSet').hidden = false; });
+$('btnSetBack').addEventListener('click', () => { $('ovSet').hidden = true; });
+function refreshSet() {
+  $('setBgm').value = SET.bgm; $('setSe').value = SET.se;
+  document.querySelectorAll('#ovSet .seg').forEach(sg => sg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(String(SET[sg.dataset.k]) === b.dataset.v))));
+}
+$('setBgm').addEventListener('input', e => { SET.bgm = +e.target.value; saveSet(); applySet(); if (SET.bgm > 0 && bgmOn) BGM.play(); });
+$('setSe').addEventListener('change', e => { SET.se = +e.target.value; saveSet(); SFX.click(); });
+$('setSe').addEventListener('input', e => { SET.se = +e.target.value; });
+document.querySelectorAll('#ovSet .seg button').forEach(b => b.addEventListener('click', () => {
+  const k = b.parentNode.dataset.k; SET[k] = ['shake', 'assist'].includes(k) ? +b.dataset.v : b.dataset.v; saveSet(); applySet(); refreshSet();
+}));
+const pb = $('pracBtns'); for (const w of [1, 5, 10, 15, 20, 25, 30]) { const b = document.createElement('button'); b.type = 'button'; b.className = 'mini'; b.textContent = (w % 10 === 0 ? 'ボス ' : '') + 'WAVE ' + w; b.addEventListener('click', () => startGame(false, w, true)); pb.appendChild(b); }
+$('btnPrac').addEventListener('click', () => { $('ovPrac').hidden = false; });
+$('btnPracBack').addEventListener('click', () => { $('ovPrac').hidden = true; });
+function showRec() {
+  $('recStats').innerHTML = 'あそんだ回数 <b>' + STATS.plays + '</b> ・ クリア <b>' + STATS.clears + '</b><br>いちばん すすんだ WAVE <b>' + STATS.bestWave + '</b> ・ ボスを たおした <b>' + STATS.bosses.length + '/3</b><br>ハイスコア <b>' + G.best + '</b> ・ きんの にゃんこ <b>' + STATS.golds + '</b>';
+  $('badgeBox').innerHTML = BADGES.map(b => '<div class="bdg' + (STATS.badges.includes(b[0]) ? ' on' : '') + '">' + (STATS.badges.includes(b[0]) ? '🏅 ' + b[1] + '<br><small>' + b[2] + '</small>' : '？？？<br><small>' + b[2] + '</small>') + '</div>').join('');
+  $('recCode').hidden = true; $('recMsg').textContent = ''; $('btnWipe').textContent = 'きろくを けす'; $('ovRec').hidden = false;
+}
+$('btnRec').addEventListener('click', showRec); $('btnRecBack').addEventListener('click', () => { $('ovRec').hidden = true; });
+const dump = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('bon-ufo-')) o[k] = localStorage.getItem(k); } } catch (e) {} return btoa(unescape(encodeURIComponent(JSON.stringify(o)))); };
+$('btnExp').addEventListener('click', () => { const t = $('recCode'); t.hidden = false; t.value = dump(); t.select(); let ok = false; try { navigator.clipboard.writeText(t.value).catch(() => {}); ok = true; } catch (e) {} $('recMsg').textContent = ok ? 'コードを コピーしたよ。ほかの たんまつで「コードを いれる」してね' : 'コードを ぜんぶ コピーしてね'; });
+$('btnImp').addEventListener('click', () => {
+  const t = $('recCode'); if (t.hidden) { t.hidden = false; t.value = ''; $('recMsg').textContent = 'コードを はりつけて、もういちど おしてね'; return; }
+  try { const o = JSON.parse(decodeURIComponent(escape(atob(t.value.trim())))); const ks = Object.keys(o).filter(k => k.startsWith('bon-ufo-')); if (!ks.length) throw 0; ks.forEach(k => localStorage.setItem(k, String(o[k]))); $('recMsg').textContent = 'ひきついだよ! ひらきなおすね'; setTimeout(() => location.reload(), 900); }
+  catch (e) { $('recMsg').textContent = 'コードが うまく よめなかったよ'; }
+});
+$('btnWipe').addEventListener('click', () => {
+  const b = $('btnWipe'); if (b.dataset.c !== '1') { b.dataset.c = '1'; b.textContent = 'ほんとうに けす?'; setTimeout(() => { b.dataset.c = ''; b.textContent = 'きろくを けす'; }, 4000); return; }
+  try { Object.keys(localStorage).filter(k => k.startsWith('bon-ufo-') && !['bon-ufo-set', 'bon-ufo-seen'].includes(k)).forEach(k => localStorage.removeItem(k)); } catch (e) {} location.reload();
+});
 $('btnHowBack').addEventListener('click', () => { $('ovHow').hidden = true; try { localStorage.setItem('bon-ufo-seen', '1'); } catch (e) {} });
 function shareScore() {
   const bn = BONCOLS.find(x => x[0] === bonColId)[1], url = /^https?:/.test(location.href) ? location.href.split('#')[0] : 'https://bonkurarin.github.io/bon-nyanko/';
@@ -1251,7 +1354,7 @@ function shareScore() {
 }
 $('btnShare').addEventListener('click', shareScore); $('btnShare2').addEventListener('click', shareScore);
 $('btnEndCont').addEventListener('click', () => { $('ovEnd').hidden = true; startWave(G.wave + 1); });
-$('btnEndTitle').addEventListener('click', () => { recordRun(); showTitle(); });
+$('btnEndTitle').addEventListener('click', () => { if (!G.practice) recordRun(); showTitle(); });
 $('btnCredits').addEventListener('click', () => { $('ovCredits').hidden = false; });
 $('btnCreditsBack').addEventListener('click', () => { $('ovCredits').hidden = true; });
 $('btnTitle2').addEventListener('click', showTitle);
@@ -1301,7 +1404,7 @@ function frame(now) {
   try { update(dt); draw(); } catch (err) { console.error(err); }
   requestAnimationFrame(frame);
 }
-setupTitle(); $('btnCont').hidden = !loadSave(); setBest();
+setupTitle(); applySet(); $('btnCont').hidden = !loadSave(); setBest();
 try { if (!localStorage.getItem('bon-ufo-seen')) $('ovHow').hidden = false; } catch (e) {}
 addEventListener('pointerdown', () => { if (bgmOn && G.state !== 'pause') BGM.play(); });
 addEventListener('keydown', () => { if (bgmOn && G.state !== 'pause') BGM.play(); });
